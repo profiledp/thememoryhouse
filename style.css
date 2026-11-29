@@ -11,3 +11,30 @@
 .whatsapp-icon{width:26px;height:26px;border:2px solid rgba(255,255,255,.9);border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1}
 .whatsapp-label{white-space:nowrap}
 @media(max-width:650px){.whatsapp-float{right:14px;bottom:14px;padding:11px 13px;font-size:11px}.whatsapp-icon{width:24px;height:24px}}
+
+
+/* ===== CINEMATIC MOTION + WHATSAPP SIZE FIX ===== */
+.site-header{animation:headerDrop .85s ease both}
+.hero-image{transform:scale(1.035);animation:heroSlowZoom 18s ease-in-out infinite alternate}
+.hero-content .eyebrow{animation:fadeSlideUp .75s .12s both}
+.hero-content h1{animation:fadeSlideUp .85s .22s both}
+.hero-sub{animation:fadeSlideUp .85s .38s both}
+.hero-link{display:inline-block;animation:fadeSlideUp .85s .5s both}
+.hero-note{animation:fadeSlideUp .8s .6s both}
+.gallery-card{transition:transform .45s,box-shadow .45s}
+.gallery-card:hover{transform:translateY(-5px);box-shadow:0 18px 35px rgba(0,0,0,.28)}
+.text-link,.contact-button,.header-cta,.hero-link{transition:color .3s,background .3s,transform .3s,border-color .3s}
+.contact-button:hover,.header-cta:hover{transform:translateY(-2px)}
+/* Floating WhatsApp: fixed compact button; SVG cannot expand */
+.whatsapp-float{position:fixed!important;right:22px!important;bottom:22px!important;width:60px!important;height:60px!important;min-width:60px!important;max-width:60px!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;overflow:visible!important;border-radius:50%!important;background:#25D366!important;color:#fff!important;z-index:99999!important;box-shadow:0 6px 22px rgba(0,0,0,.35)!important;animation:waPulse 2.4s ease-in-out infinite}
+.whatsapp-float:hover{transform:translateY(-3px) scale(1.04)!important}
+.whatsapp-float svg.whatsapp-icon{display:block!important;position:static!important;flex:none!important;width:30px!important;height:30px!important;min-width:30px!important;max-width:30px!important;min-height:30px!important;max-height:30px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;line-height:0!important;transform:none!important}
+.whatsapp-float svg.whatsapp-icon path{fill:#fff!important}
+.whatsapp-float .whatsapp-label{position:absolute!important;right:72px!important;top:50%!important;transform:translateY(-50%) translateX(8px)!important;background:#171716!important;color:#f5f2ed!important;border:1px solid rgba(201,178,138,.45)!important;padding:10px 13px!important;border-radius:5px!important;font-size:11px!important;line-height:1.2!important;white-space:nowrap!important;opacity:0!important;visibility:hidden!important;transition:opacity .25s,transform .25s,visibility .25s!important}
+.whatsapp-float:hover .whatsapp-label{opacity:1!important;visibility:visible!important;transform:translateY(-50%) translateX(0)!important}
+@keyframes headerDrop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroSlowZoom{from{transform:scale(1.035)}to{transform:scale(1.11)}}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes waPulse{0%,100%{box-shadow:0 6px 22px rgba(0,0,0,.35),0 0 0 0 rgba(37,211,102,.25)}50%{box-shadow:0 6px 22px rgba(0,0,0,.35),0 0 0 10px rgba(37,211,102,0)}}
+@media(max-width:650px){.whatsapp-float{right:14px!important;bottom:14px!important;width:56px!important;height:56px!important;min-width:56px!important;max-width:56px!important}.whatsapp-float svg.whatsapp-icon{width:28px!important;height:28px!important;min-width:28px!important;max-width:28px!important;min-height:28px!important;max-height:28px!important}.whatsapp-float .whatsapp-label{display:none!important}}
+@media(prefers-reduced-motion:reduce){.site-header,.hero-image,.hero-content .eyebrow,.hero-content h1,.hero-sub,.hero-link,.hero-note,.whatsapp-float{animation:none!important}.gallery-card,.text-link,.contact-button,.header-cta,.hero-link{transition:none!important}}
