@@ -35,8 +35,8 @@
 const DEMO_PASSWORD='studio123';
 const DB_NAME='MemoryHouseStudioPhotoDB', STORE='photos';let db;
 const $=id=>document.getElementById(id);
-function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error})}
-function dbRequest(method,data){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite'),store=tx.objectStore(STORE);let req=method==='getAll'?store.getAll():method==='add'?store.add(data):store.delete(data);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error})}
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error);})}
+function dbRequest(method,data){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite'),store=tx.objectStore(STORE);let req=method==='getAll'?store.getAll():method==='add'?store.add(data):store.delete(data);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);})}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 function categories(photos){return [...new Set(photos.map(p=>p.category).filter(Boolean))].sort()}
@@ -48,8 +48,10 @@ grid.innerHTML=list.map(p=>`<article class="card"><div class="thumb"><img src="$
 grid.querySelectorAll('.previewBtn').forEach(btn=>btn.onclick=async()=>{const p=all.find(x=>x.id==btn.dataset.id);if(p){$('previewImage').src=p.url;$('previewModal').classList.remove('hidden')}});
 grid.querySelectorAll('.deleteBtn').forEach(btn=>btn.onclick=async()=>{if(confirm('Delete this photo permanently from this browser?')){const p=all.find(x=>x.id==btn.dataset.id);if(p){await dbRequest('delete',p.id);URL.revokeObjectURL(p.url);render();toast('Photo deleted')}}});
 }
-$('loginBtn').onclick=()=>{if($('passwordInput').value===DEMO_PASSWORD){$('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');render()}else $('loginError').textContent='Incorrect password. Please try again.'};$('passwordInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});$('logoutBtn').onclick=()=>{$('app').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('passwordInput').value=''};
+$('logoutBtn').onclick=()=>{$('app').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('passwordInput').value=''};
 $('photoInput').addEventListener('change',async e=>{const files=[...e.target.files];for(const file of files){if(!file.type.startsWith('image/'))continue;const blob=file;const title=file.name.replace(/\.[^.]+$/,'');await dbRequest('add',{title,category:$('uploadCategory').value,blob,created:Date.now(),mime:file.type})}e.target.value='';render();toast(`${files.length} photo(s) added`) });$('searchInput').oninput=render;$('categoryFilter').onchange=render;$('sortSelect').onchange=render;$('closePreview').onclick=()=>{$('previewModal').classList.add('hidden');$('previewImage').src=''};$('previewModal').onclick=e=>{if(e.target===$('previewModal'))$('closePreview').click()};
-openDB().catch(err=>{alert('Browser storage could not be opened. Try another browser.');console.error(err)});
+const dbReady=openDB().catch(err=>{console.error(err);$('loginError').textContent='Storage error: '+(err.message||'IndexedDB unavailable');return null});
+$('loginBtn').onclick=async()=>{if($('passwordInput').value!==DEMO_PASSWORD){$('loginError').textContent='Incorrect password. Please try again.';return;} $('loginError').textContent=''; const ready=await dbReady;if(!ready){$('loginError').textContent='Database could not open. Please use Chrome/Firefox and open the page on HTTPS or localhost.';return;} $('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');try{await render()}catch(err){console.error(err);$('loginError').textContent='Dashboard failed to load: '+(err.message||err);$('app').classList.add('hidden');$('loginScreen').classList.remove('hidden')}};
+$('passwordInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});
 </script>
 </body></html>
