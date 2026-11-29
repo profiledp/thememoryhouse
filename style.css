@@ -38,3 +38,40 @@
 @keyframes waPulse{0%,100%{box-shadow:0 6px 22px rgba(0,0,0,.35),0 0 0 0 rgba(37,211,102,.25)}50%{box-shadow:0 6px 22px rgba(0,0,0,.35),0 0 0 10px rgba(37,211,102,0)}}
 @media(max-width:650px){.whatsapp-float{right:14px!important;bottom:14px!important;width:56px!important;height:56px!important;min-width:56px!important;max-width:56px!important}.whatsapp-float svg.whatsapp-icon{width:28px!important;height:28px!important;min-width:28px!important;max-width:28px!important;min-height:28px!important;max-height:28px!important}.whatsapp-float .whatsapp-label{display:none!important}}
 @media(prefers-reduced-motion:reduce){.site-header,.hero-image,.hero-content .eyebrow,.hero-content h1,.hero-sub,.hero-link,.hero-note,.whatsapp-float{animation:none!important}.gallery-card,.text-link,.contact-button,.header-cta,.hero-link{transition:none!important}}
+
+
+/* ===== FINAL WHATSAPP BUTTON OVERRIDE (ICON ONLY) ===== */
+.whatsapp-float{
+  position:fixed!important; right:22px!important; bottom:22px!important;
+  width:60px!important; height:60px!important; min-width:60px!important; max-width:60px!important;
+  padding:0!important; margin:0!important; box-sizing:border-box!important;
+  display:flex!important; align-items:center!important; justify-content:center!important;
+  gap:0!important; overflow:visible!important; border:0!important; border-radius:50%!important;
+  background:#25D366!important; color:#fff!important; z-index:99999!important;
+  text-decoration:none!important; line-height:0!important; font-size:0!important;
+  box-shadow:0 6px 22px rgba(0,0,0,.35)!important;
+  animation:whatsappRing 2.4s ease-in-out infinite!important;
+}
+.whatsapp-float svg.whatsapp-icon{
+  display:block!important; width:32px!important; height:32px!important;
+  min-width:32px!important; max-width:32px!important; min-height:32px!important; max-height:32px!important;
+  flex:0 0 32px!important; position:relative!important; z-index:2!important;
+  margin:0!important; padding:0!important; border:0!important; border-radius:0!important;
+  overflow:visible!important; line-height:0!important; transform:none!important;
+}
+.whatsapp-float svg.whatsapp-icon path{fill:currentColor!important}
+.whatsapp-pulse{position:absolute!important; inset:0!important; width:100%!important; height:100%!important;
+  border-radius:50%!important; background:#25D366!important; z-index:1!important; pointer-events:none!important; animation:whatsappPulse 2.4s ease-out infinite!important}
+.whatsapp-label{position:absolute!important; right:72px!important; top:50%!important;
+  transform:translateY(-50%) translateX(8px)!important; background:#171716!important; color:#f5f2ed!important;
+  border:1px solid rgba(201,178,138,.45)!important; padding:10px 13px!important; border-radius:5px!important;
+  font-size:11px!important; line-height:1.2!important; white-space:nowrap!important;
+  opacity:0!important; visibility:hidden!important; transition:opacity .25s,transform .25s,visibility .25s!important}
+.whatsapp-float:hover .whatsapp-label{opacity:1!important; visibility:visible!important; transform:translateY(-50%) translateX(0)!important}
+.whatsapp-float:hover{transform:scale(1.08)!important}
+@keyframes whatsappPulse{0%{transform:scale(1);opacity:.38}100%{transform:scale(1.65);opacity:0}}
+@keyframes whatsappRing{0%,100%{box-shadow:0 6px 22px rgba(0,0,0,.35),0 0 0 0 rgba(37,211,102,.18)}50%{box-shadow:0 6px 22px rgba(0,0,0,.35),0 0 0 8px rgba(37,211,102,0)}}
+@media(max-width:650px){.whatsapp-float{right:14px!important;bottom:14px!important;width:56px!important;height:56px!important;min-width:56px!important;max-width:56px!important}
+.whatsapp-float svg.whatsapp-icon{width:29px!important;height:29px!important;min-width:29px!important;max-width:29px!important;min-height:29px!important;max-height:29px!important;flex-basis:29px!important}
+.whatsapp-float .whatsapp-label{display:none!important}}
+@media(prefers-reduced-motion:reduce){.whatsapp-float,.whatsapp-pulse{animation:none!important;transition:none!important}}
