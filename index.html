@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact & Booking | The Memory House Studio</title>
+  <meta name="description" content="The Memory House Studio — cinematic wedding, portrait, podcast and family photography in Udaipur, Rajasthan." />
+  <title>The Memory House Studio | Luxury Wedding Photography</title>
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text x='50' y='66' font-family='Georgia' font-size='48' fill='%23c6a675' text-anchor='middle'>MH</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,93 +12,139 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body style="background: var(--bg); color: var(--text);">
+<body>
 
-<!-- SIMPLE NAV -->
-<nav class="nav-bar scrolled">
+<!-- NAVIGATION -->
+<nav class="nav-bar" id="navbar">
   <a href="index.html" class="nav-logo">MH</a>
   <div class="nav-links">
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
     <a href="gallery.html">Gallery</a>
-    <a href="contact.html" style="color:var(--gold)">Contact</a>
+    <a href="contact.html">Contact</a>
     <a href="admin.html" class="btn-admin">Admin</a>
   </div>
 </nav>
 
-<!-- CONTACT CONTENT -->
-<div class="contact-grid" style="padding: 150px 5vw 80px; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px;">
-  
-  <!-- LEFT: INFO -->
-  <div class="contact-info">
-    <h1 style="font-family: var(--font-display); font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px;">Let's discuss <br><em style="color:var(--gold)">your vision.</em></h1>
-    <p style="color: var(--muted); margin-bottom: 40px; font-size: 16px;">We take a limited number of weddings and projects each year to ensure every client gets our full attention.</p>
-    
-    <div style="margin-bottom: 30px;">
-      <p style="font-size: 11px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 10px;">Call / WhatsApp</p>
-      <p style="font-size: 18px;">+91 82902 81989</p>
-    </div>
-    
-    <div style="margin-bottom: 30px;">
-      <p style="font-size: 11px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 10px;">Email</p>
-      <p style="font-size: 18px;">hello@memoryhouse.studio</p>
-    </div>
-
-    <div>
-      <p style="font-size: 11px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 10px;">Studio Location</p>
-      <p style="font-size: 16px; color: var(--muted); line-height: 1.6;">Shiv Colony, Near Police Station,<br>Badgaon, Udaipur, Rajasthan 313011</p>
-    </div>
+<!-- SPLIT HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Udaipur · Rajasthan</p>
+    <h1>Timeless stories,<br><em>beautifully</em> told.</h1>
+    <p>We are a boutique photography studio specializing in cinematic Indian weddings, luxury portraits, and editorial storytelling.</p>
+    <a href="gallery.html" class="btn-primary">View Portfolio</a>
   </div>
+  <div class="hero-image"></div>
+</section>
 
-  <!-- RIGHT: BOOKING FORM -->
-  <div style="background: var(--surface); padding: 40px; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px;">
-    <h3 style="font-family: var(--font-display); font-size: 24px; margin-bottom: 25px;">Booking Enquiry</h3>
-    
-    <form id="bookingForm" style="display: flex; flex-direction: column; gap: 20px;">
-      
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-        <div>
-          <label class="form-label">Your Name *</label>
-          <input type="text" id="name" required class="form-input">
-        </div>
-        <div>
-          <label class="form-label">Phone Number *</label>
-          <input type="tel" id="phone" required class="form-input">
-        </div>
-      </div>
-
-      <div>
-        <label class="form-label">Email Address *</label>
-        <input type="email" id="email" required class="form-input">
-      </div>
-
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-        <div>
-          <label class="form-label">Event Date</label>
-          <input type="date" id="date" class="form-input">
-        </div>
-        <div>
-          <label class="form-label">Service Type</label>
-          <select id="service" class="form-input">
-            <option>Wedding Photography</option>
-            <option>Pre-Wedding Shoot</option>
-            <option>Portrait / Family</option>
-            <option>Podcast / Studio Rental</option>
-            <option>Other</option>
-          </select>
-        </div>
-      </div>
-
-      <div>
-        <label class="form-label">Tell us about your vision</label>
-        <textarea id="message" rows="4" class="form-input" style="resize: vertical;"></textarea>
-      </div>
-
-      <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;">Send Enquiry via WhatsApp</button>
-      <p style="text-align: center; font-size: 11px; color: var(--muted);">We usually reply within 24 hours.</p>
-    </form>
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-content">
+    <span>Weddings</span><span>Videography</span><span>Portraits</span><span>Podcast</span><span>Studio Rental</span><span>Kids & Family</span>
+    <span>Weddings</span><span>Videography</span><span>Portraits</span><span>Podcast</span><span>Studio Rental</span><span>Kids & Family</span>
   </div>
 </div>
+
+<!-- MASONRY GALLERY PREVIEW -->
+<section class="gallery-section">
+  <div class="section-header">
+    <p>Selected Works</p>
+    <h2>Frames of Forever</h2>
+  </div>
+  
+  <!-- Gallery Grid: If Supabase is empty, these default images will show -->
+  <div class="masonry-grid" id="homeGalleryGrid">
+    <!-- Fallback Images (High Quality Indian Wedding & Portraits) -->
+    <div class="masonry-item tall">
+      <img src="https://images.unsplash.com/photo-1583939003579-73013917114e?auto=format&fit=crop&w=800&q=80" alt="The Royal Affair">
+      <div class="item-overlay"><small>WEDDING</small><h3>The Royal Affair</h3></div>
+    </div>
+    <div class="masonry-item wide">
+      <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="A Moment in Time">
+      <div class="item-overlay"><small>COUPLE</small><h3>A Moment in Time</h3></div>
+    </div>
+    <div class="masonry-item">
+      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Elegance">
+      <div class="item-overlay"><small>PORTRAIT</small><h3>Elegance</h3></div>
+    </div>
+    <div class="masonry-item">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Golden Hour">
+      <div class="item-overlay"><small>DETAILS</small><h3>Golden Hour</h3></div>
+    </div>
+    <div class="masonry-item wide">
+      <img src="https://images.unsplash.com/photo-1605371924599-2d0365da1ae0?auto=format&fit=crop&w=800&q=80" alt="Celebration">
+      <div class="item-overlay"><small>WEDDING</small><h3>Celebration</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES LIST -->
+<section class="services">
+  <p class="eyebrow" style="color:var(--gold); font-size:11px; letter-spacing:4px; text-transform:uppercase;">What we do</p>
+  <h2 style="font-family:var(--font-display); font-size:38px; font-weight:400; margin-top:15px;">Our Expertise</h2>
+  
+  <div class="services-grid">
+    <div class="service-card"><h3>Photography</h3><p>Cinematic and candid photography that captures raw emotions.</p></div>
+    <div class="service-card"><h3>Videography</h3><p>Filmic storytelling with high-end audio and visuals.</p></div>
+    <div class="service-card"><h3>Podcast Studio</h3><p>Professional multi-cam podcast recording space.</p></div>
+    <div class="service-card"><h3>Studio Rental</h3><p>Fully equipped studio space for your creative shoots.</p></div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section style="padding: 100px 5vw; background: var(--bg);">
+  <div class="section-header">
+    <p>Got Questions?</p>
+    <h2>Frequently Asked Questions</h2>
+  </div>
+
+  <div class="faq-container">
+    <details class="faq-item">
+      <summary>Do you travel outside Udaipur for shoots?</summary>
+      <p>Yes! While we are based in Udaipur, we absolutely love destination weddings. We travel across India and internationally. Travel and accommodation costs are usually added to the package.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How far in advance should we book?</summary>
+      <p>For weddings, we recommend booking 6–8 months in advance, especially during the peak season (November to February). For portraits or podcast recordings, 2–3 weeks notice is usually enough.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How long does it take to get our photos and videos?</summary>
+      <p>We deliver a sneak peek of 10-15 edited photos within 48 hours. The complete high-resolution gallery and cinematic wedding film usually take 4–6 weeks to deliver.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Do you use drones for videography?</summary>
+      <p>Yes, we have licensed drone pilots and use high-end 4K drones to capture stunning aerial shots of your venue and celebrations (subject to local permissions).</p>
+    </details>
+  </div>
+</section>
+
+<!-- INSTAGRAM FEED SECTION -->
+<section style="padding: 80px 5vw; background: var(--surface); text-align: center; border-top: 1px solid rgba(255,255,255,0.05);">
+  <div class="section-header" style="margin-bottom: 40px;">
+    <p>Follow Our Journey</p>
+    <h2>@memoryhouse_studio</h2>
+  </div>
+  
+  <!-- Free Elfsight Instagram Feed -->
+  <script src="https://elfsightcdn.com/platform.js" async></script>
+  <div class="elfsight-app-9d3b1a7e-8c2a-4f1b-9c3d-2e5a6b7c8d9f" data-elfsight-app-lazy></div>
+  
+  <div style="margin-top: 40px;">
+    <a href="https://www.instagram.com/memoryhouse_studio/" target="_blank" class="btn-primary">Follow us on Instagram</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <h2>Let's Create Magic</h2>
+  <p>Available for weddings worldwide and studio sessions in Udaipur.</p>
+  <div class="footer-socials">
+    <a href="https://wa.me/918290281989" target="_blank">WhatsApp</a>
+    <a href="https://www.instagram.com/memoryhouse_studio/" target="_blank">Instagram</a>
+    <a href="contact.html">Book Now</a>
+  </div>
+  <p style="margin-top:40px; font-size:11px;">© <span id="year"></span> The Memory House Studio. Crafted with passion.</p>
+</footer>
 
 <!-- FLOATING WHATSAPP -->
 <a href="https://wa.me/918290281989?text=Hello%20The%20Memory%20House%20Studio%2C%20I%20would%20like%20to%20enquire%20about%20photography." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
@@ -106,24 +153,39 @@
   </svg>
 </a>
 
+<!-- SUPABASE & SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
 <script>
-  document.getElementById('bookingForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    const name = document.getElementById('name').value;
-    const phone = document.getElementById('phone').value;
-    const email = document.getElementById('email').value;
-    const date = document.getElementById('date').value;
-    const service = document.getElementById('service').value;
-    const message = document.getElementById('message').value;
-
-    // Create the WhatsApp Message
-    const waText = `*New Booking Enquiry*%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Email:* ${email}%0A*Date:* ${date || 'Not decided'}%0A*Service:* ${service}%0A*Message:* ${message}`;
-    
-    // Open WhatsApp
-    window.open(`https://wa.me/918290281989?text=${waText}`, '_blank');
+  // Navbar Scroll Effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
   });
-</script>
 
+  // Set Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Load Dynamic Gallery from Supabase
+  async function loadHomeGallery() {
+    const { data } = await db.from('photos').select('*').is('client_id', null).order('created_at', { ascending: false }).limit(5);
+    
+    // Agar database khali hai, toh fallback (default) images hi rahne dein
+    if (!data || data.length === 0) return; 
+
+    const grid = document.getElementById('homeGalleryGrid');
+    const classes = ['tall', 'wide', '', '', 'wide'];
+    
+    grid.innerHTML = data.map((p, i) => `
+      <div class="masonry-item ${classes[i] || ''}">
+        <img src="${p.image_url}" alt="${p.title}" loading="lazy">
+        <div class="item-overlay">
+          <small>${p.category.toUpperCase()}</small>
+          <h3>${p.title}</h3>
+        </div>
+      </div>
+    `).join('');
+  }
+  loadHomeGallery();
+</script>
 </body>
 </html>
