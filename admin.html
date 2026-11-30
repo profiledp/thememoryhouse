@@ -34,12 +34,16 @@
     
     .upload-box,.client-box{border:1px dashed #555962;border-radius:14px;background:var(--panel);padding:24px;margin-bottom:22px}
     .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#25282e;border:1px solid var(--line);padding:12px 18px;border-radius:12px;z-index:10}
-    .modal{position:fixed;inset:0;background:#000c;display:grid;place-items:center;padding:20px;z-index:8;backdrop-filter:blur(4px)}
-    .modal-close{position:absolute;top:18px;right:18px}
     
     .client-table{width:100%;border-collapse:collapse;margin-top:15px;font-size:14px}
     .client-table th,.client-table td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}
     .client-table th{color:var(--muted);font-weight:normal}
+    
+    /* File input styling */
+    .file-upload-wrapper{position:relative;overflow:hidden;display:inline-block;width:100%}
+    .file-upload-wrapper input[type=file]{position:absolute;font-size:100px;right:0;top:0;opacity:0;cursor:pointer}
+    .file-upload-btn{display:block;text-align:center;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--muted);cursor:pointer;transition:0.2s}
+    .file-upload-btn:hover{border-color:var(--accent);color:var(--accent)}
   </style>
 </head>
 <body>
@@ -67,6 +71,7 @@
       <button class="tab-btn" id="tab-clients" type="button">Client Galleries (Private)</button>
     </div>
 
+    <!-- Tab 1: Public Gallery -->
     <div id="mainGalleryTab">
       <h1>Studio Dashboard</h1>
       <section class="upload-box">
@@ -77,15 +82,15 @@
             <option>Portrait</option><option>Family</option><option>Other</option>
           </select>
         </label>
-        <input type="file" id="photoInput" accept="image/*" multiple>
+        <input type="file" id="photoInput" accept="image/*" multiple style="color:var(--muted)">
       </section>
       <div class="grid" id="photoGrid"></div>
     </div>
 
+    <!-- Tab 2: Client Galleries -->
     <div id="clientsTab" class="hidden">
       <h1>Client Management</h1>
       
-      <!-- New Client Box with Cover Image, Message -->
       <section class="client-box">
         <h3>Create New Client Album</h3>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px">
@@ -93,7 +98,10 @@
             <input id="newClientName" type="text" placeholder="Enter names">
           </label>
           <label class="field" style="margin:0"><span>Cover Photo (Optional)</span>
-            <input id="newClientCover" type="file" accept="image/*" style="background:var(--bg);padding:9px">
+            <div class="file-upload-wrapper">
+              <div class="file-upload-btn" id="coverFileName">Choose Cover Image...</div>
+              <input id="newClientCover" type="file" accept="image/*" onchange="document.getElementById('coverFileName').innerText = this.files[0] ? this.files[0].name : 'Choose Cover Image...'">
+            </div>
           </label>
         </div>
         <label class="field" style="margin-top:15px"><span>Custom Comment/Message for Client Page</span>
@@ -102,13 +110,19 @@
         <button class="primary" id="createClientBtn" style="width:100%">Create Client Album</button>
       </section>
 
-      <section style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:22px">
-        <h3>Upload Client Photos</h3>
-        <p style="color:var(--muted);font-size:13px">Select a client to upload their private photos.</p>
-        <label class="field" style="max-width:320px;margin:12px 0"><span>Select Client</span>
+      <!-- Upload Client Photos Section -->
+      <section style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:22px">
+        <h3 style="margin-top:0">Upload Photos to Client Album</h3>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:15px">Select a client and choose their photos.</p>
+        
+        <label class="field" style="margin:0 0 15px 0"><span>Select Client</span>
           <select id="uploadClientSelect"></select>
         </label>
-        <input type="file" id="clientPhotoInput" accept="image/*" multiple>
+        
+        <div class="file-upload-wrapper">
+          <div class="file-upload-btn" id="clientPhotosFileName">Click to Browse Client Photos (Multiple allowed)</div>
+          <input id="clientPhotoInput" type="file" accept="image/*" multiple onchange="document.getElementById('clientPhotosFileName').innerText = this.files.length > 0 ? this.files.length + ' Photos Selected' : 'Click to Browse Client Photos'">
+        </div>
       </section>
 
       <section style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px">
@@ -199,6 +213,7 @@ async function loadClients() {
   const { data } = await db.from('clients').select('*').order('created_at', { ascending: false });
   allClients = data || [];
   
+  // Update dropdown
   $('uploadClientSelect').innerHTML = '<option value="">-- Select Client --</option>' + allClients.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
   
   const tbody = $('clientList');
@@ -229,7 +244,6 @@ $('createClientBtn').onclick = async () => {
   $('createClientBtn').textContent = 'Creating...';
   let coverUrl = null;
 
-  // Upload cover image if selected
   if (coverFile) {
     const compressed = await compressImage(coverFile);
     const safeName = 'cover-' + Date.now() + '.jpg';
@@ -246,13 +260,15 @@ $('createClientBtn').onclick = async () => {
     cover_image_url: coverUrl
   });
   
+  // Reset Form
   $('newClientName').value = ''; 
   $('newClientMessage').value = '';
   $('newClientCover').value = '';
+  $('coverFileName').innerText = 'Choose Cover Image...';
   $('createClientBtn').textContent = 'Create Client Album';
   
   toast('Client Album Created!'); 
-  loadClients();
+  loadClients(); // Refresh dropdown and table
 };
 
 $('clientPhotoInput').addEventListener('change', async e => {
@@ -267,7 +283,9 @@ $('clientPhotoInput').addEventListener('change', async e => {
     const { data: urlData } = db.storage.from('photos').getPublicUrl(safeName);
     await db.from('photos').insert({ title: file.name.split('.')[0], category: 'Client Album', image_url: urlData.publicUrl, client_id: clientId });
   }
-  e.target.value = ''; toast('Private Photos Uploaded!');
+  e.target.value = ''; 
+  document.getElementById('clientPhotosFileName').innerText = 'Click to Browse Client Photos (Multiple allowed)';
+  toast('Private Photos Uploaded!');
 });
 
 async function deleteClient(id) {
