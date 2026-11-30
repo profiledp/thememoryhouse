@@ -13,20 +13,28 @@
 .about-image-band img{width:100%;height:100%;object-fit:cover}
 .about-services{padding-top:100px;padding-bottom:110px}
 .about-services h2{font-size:clamp(2.5rem,5vw,5rem)}
-.about-service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;margin-top:55px}
+
+/* Updated Grid for 6 Services */
+.about-service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:55px}
 .about-service-grid article{border-top:1px solid #8d8178;padding:20px 4px}
 .about-service-grid article span{font-size:.8rem;letter-spacing:.1em;color:#86766d}
 .about-service-grid h3{font:400 1.7rem 'Playfair Display',serif;margin:25px 0 12px}
 .about-service-grid p{line-height:1.65;color:#61554f}
+
 .about-end{text-align:center;padding:100px 24px;background:#2b211f;color:#f4eee6}
 .about-end h2{font-size:clamp(2.8rem,5.6vw,5.4rem)}
 .about-end .contact-button{display:inline-flex;margin-top:25px}
+
+@media(max-width:900px){
+  .about-service-grid{grid-template-columns:1fr 1fr;}
+}
 @media(max-width:760px){
   .about-intro{grid-template-columns:1fr;gap:24px;padding-top:65px;padding-bottom:65px}
   .about-hero{min-height:66vh}
   .about-hero-content{padding:8vw 6vw}
-  .about-service-grid{grid-template-columns:1fr 1fr;gap:18px}
   .about-services{padding-top:65px;padding-bottom:70px}
   .about-image-band{height:45vh}
 }
-@media(max-width:430px){.about-service-grid{grid-template-columns:1fr}}
+@media(max-width:430px){
+  .about-service-grid{grid-template-columns:1fr}
+}
