@@ -4,26 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Gallery | The Memory House Studio</title>
-  <meta name="description" content="Browse the photography gallery of The Memory House Studio — weddings, couples, portraits and family stories from Udaipur.">
+  <meta name="description" content="Browse the photography gallery of The Memory House Studio.">
   <meta name="theme-color" content="#0d0d0c">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230d0d0c'/><text x='50' y='66' font-family='Georgia' font-size='48' fill='%23c6a675' text-anchor='middle'>MH</text></svg>">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Gallery | The Memory House Studio">
-  <meta property="og:description" content="A collection of stories — weddings, couples, portraits and family.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .gallery-loading{padding:40px;text-align:center;color:var(--muted)}
+    .gallery-empty{padding:40px;text-align:center;color:var(--muted)}
+  </style>
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="index.html" aria-label="The Memory House Studio home">
+  <a class="brand" href="index.html">
     <span class="brand-mark">MH</span>
     <span class="brand-name">THE MEMORY HOUSE<small>STUDIO</small></span>
   </a>
   <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-  <nav class="nav" id="navMenu" aria-label="Main navigation">
+  <nav class="nav" id="navMenu">
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
     <a href="gallery.html" aria-current="page">Gallery</a>
@@ -36,40 +36,23 @@
 <main class="gallery-page">
   <p class="eyebrow">A COLLECTION OF STORIES</p>
   <h1>Our <em>Gallery</em></h1>
-  <p>Sample images for layout preview. Replace these with studio photographs.</p>
+  <p>Every photograph here was taken by our studio. New stories are added regularly.</p>
 
-  <div class="filters" role="tablist" aria-label="Gallery filters">
+  <div class="filters">
     <button class="filter-btn active" data-filter="all" type="button">All stories</button>
-    <button class="filter-btn" data-filter="wedding" type="button">Wedding</button>
-    <button class="filter-btn" data-filter="couple" type="button">Couples</button>
-    <button class="filter-btn" data-filter="portrait" type="button">Portraits</button>
-    <button class="filter-btn" data-filter="family" type="button">Family</button>
+    <button class="filter-btn" data-filter="Wedding" type="button">Wedding</button>
+    <button class="filter-btn" data-filter="Couple" type="button">Couples</button>
+    <button class="filter-btn" data-filter="Portrait" type="button">Portraits</button>
+    <button class="filter-btn" data-filter="Family" type="button">Family</button>
   </div>
 
   <div class="gallery-grid" id="galleryGrid">
-    <button class="gallery-card tall" data-category="wedding" data-title="Wedding Story" data-image="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=90">
-      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85" alt="Indian wedding celebration" loading="lazy">
-      <span class="card-caption"><small>WEDDING</small><strong>Wedding Story</strong></span>
-    </button>
-    <button class="gallery-card" data-category="couple" data-title="Together" data-image="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1800&q=90">
-      <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=900&q=85" alt="Couple portrait at golden hour" loading="lazy">
-      <span class="card-caption"><small>COUPLES</small><strong>Together</strong></span>
-    </button>
-    <button class="gallery-card" data-category="portrait" data-title="Portrait" data-image="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1800&q=90">
-      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85" alt="Natural light portrait of a woman" loading="lazy">
-      <span class="card-caption"><small>PORTRAIT</small><strong>Portrait</strong></span>
-    </button>
-    <button class="gallery-card" data-category="family" data-title="Family moments" data-image="https://images.unsplash.com/photo-1511895426328-dc8714196a9d?auto=format&fit=crop&w=1800&q=90">
-      <img src="https://images.unsplash.com/photo-1511895426328-dc8714196a9d?auto=format&fit=crop&w=900&q=85" alt="Family moment outdoors" loading="lazy">
-      <span class="card-caption"><small>FAMILY</small><strong>Family moments</strong></span>
-    </button>
+    <div class="gallery-loading" id="galleryLoading">Loading photos…</div>
   </div>
-
-  <p class="note">These are sample photos. The admin uploads are not synced to this page yet.</p>
   <a class="back-link" href="index.html">← Back to Home</a>
 </main>
 
-<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photo viewer">
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
   <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
   <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button>
   <img id="lightboxImage" src="" alt="Gallery enlarged">
@@ -77,17 +60,88 @@
   <button class="lightbox-next" id="lightboxNext" aria-label="Next">›</button>
 </div>
 
-<a href="https://wa.me/918290281989?text=Hello%20The%20Memory%20House%20Studio%2C%20I%20would%20like%20to%20enquire%20about%20photography."
-   class="whatsapp-float" target="_blank" rel="noopener noreferrer"
-   aria-label="Chat with The Memory House Studio on WhatsApp">
-  <span class="whatsapp-pulse" aria-hidden="true"></span>
-  <svg class="whatsapp-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path fill="#fff" d="M16.03 3.2A12.5 12.5 0 0 0 5.3 22.28L3.7 28.4l6.28-1.64a12.48 12.48 0 0 0 6.03 1.54h.01c6.9 0 12.54-5.63 12.54-12.55A12.46 12.46 0 0 0 16.03 3.2Zm0 22.84h-.01a10.4 10.4 0 0 1-5.3-1.45l-.38-.23-3.95 1.04 1.05-3.84-.25-.4a10.38 10.38 0 0 1-1.6-5.55c0-5.75 4.68-10.43 10.44-10.43a10.36 10.36 0 0 1 7.39 3.06 10.35 10.35 0 0 1 3.05 7.37c0 5.76-4.68 10.43-10.44 10.43Zm5.73-7.8c-.31-.16-1.83-.9-2.11-1-.28-.1-.49-.16-.7.16-.21.31-.81 1-.99 1.2-.18.2-.36.23-.67.08-.31-.16-1.29-.48-2.46-1.53-.91-.8-1.52-1.79-1.7-2.1-.18-.31-.02-.47.13-.62.14-.15.31-.39.46-.59.15-.2.21-.36.31-.54.1-.18.05-.34-.03-.49-.07-.15-.71-1.71-.97-2.34-.26-.62-.52-.52-.71-.53-.9-.53-.19 0-.55.07-.84.38-.29.31-1.1 1.07-1.1 2.6s1.12 3.01 1.27 3.21c.15.2 2.21 3.39 5.36 4.75.75.32 1.33.52 1.78.66.75.24 1.43.21 1.97.12.6-.09 1.83-.75 2.09-1.48.26-.73.26-1.35.18-1.48-.07-.13-.27-.2-.56-.35Z"/>
-  </svg>
-  <span class="whatsapp-label">Chat with us</span>
+<a href="https://wa.me/918290281989" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+  <span class="whatsapp-pulse"></span>
+  <svg class="whatsapp-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path fill="#fff" d="M16.03 3.2A12.5 12.5 0 0 0 5.3 22.28L3.7 28.4l6.28-1.64a12.48 12.48 0 0 0 6.03 1.54h.01c6.9 0 12.54-5.63 12.54-12.55A12.46 12.46 0 0 0 16.03 3.2Zm0 22.84h-.01a10.4 10.4 0 0 1-5.3-1.45l-.38-.23-3.95 1.04 1.05-3.84-.25-.4a10.38 10.38 0 0 1-1.6-5.55c0-5.75 4.68-10.43 10.44-10.43a10.36 10.36 0 0 1 7.39 3.06 10.35 10.35 0 0 1 3.05 7.37c0 5.76-4.68 10.43-10.44 10.43Zm5.73-7.8c-.31-.16-1.83-.9-2.11-1-.28-.1-.49-.16-.7.16-.21.31-.81 1-.99 1.2-.18.2-.36.23-.67.08-.31-.16-1.29-.48-2.46-1.53-.91-.8-1.52-1.79-1.7-2.1-.18-.31-.02-.47.13-.62.14-.15.31-.39.46-.59.15-.2.21-.36.31-.54.1-.18.05-.34-.03-.49-.07-.15-.71-1.71-.97-2.34-.26-.62-.52-.52-.71-.53-.9-.53-.19 0-.55.07-.84.38-.29.31-1.1 1.07-1.1 2.6s1.12 3.01 1.27 3.21c.15.2 2.21 3.39 5.36 4.75.75.32 1.33.52 1.78.66.75.24 1.43.21 1.97.12.6-.09 1.83-.75 2.09-1.48.26-.73.26-1.35.18-1.48-.07-.13-.27-.2-.56-.35Z"/></svg>
 </a>
 
-<noscript><p class="noscript">Please enable JavaScript to view the gallery. You can still <a href="contact.html">contact us</a>.</p></noscript>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
+<script>
+const galleryGrid = document.getElementById('galleryGrid');
+let allPhotos = [];
+let visiblePhotos = [];
+let currentIndex = 0;
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+const lightboxTitle = document.getElementById('lightboxTitle');
+
+async function loadGallery() {
+  const { data, error } = await db.from('photos').select('*').order('created_at', { ascending: false });
+  if (error || !data) {
+    galleryGrid.innerHTML = '<div class="gallery-empty">Could not load photos.</div>';
+    return;
+  }
+  allPhotos = data;
+  applyFilter('all');
+}
+
+function applyFilter(filter) {
+  visiblePhotos = filter === 'all' ? allPhotos : allPhotos.filter(p => p.category === filter);
+  document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.filter === filter));
+
+  if (!visiblePhotos.length) {
+    galleryGrid.innerHTML = '<div class="gallery-empty">No photos in this category yet.</div>';
+    return;
+  }
+
+  galleryGrid.innerHTML = visiblePhotos.map((p, i) => `
+    <button class="gallery-card" data-index="${i}" data-category="${p.category}" data-title="${p.title}" data-image="${p.image_url}">
+      <img src="${p.image_url}" alt="${p.title}" loading="lazy">
+      <span class="card-caption">
+        <small>${p.category.toUpperCase()}</small>
+        <strong>${p.title}</strong>
+      </span>
+    </button>
+  `).join('');
+
+  galleryGrid.querySelectorAll('.gallery-card').forEach(card => {
+    card.addEventListener('click', () => openLightbox(parseInt(card.dataset.index, 10)));
+  });
+}
+
+function openLightbox(index) {
+  if (!visiblePhotos.length) return;
+  currentIndex = index;
+  const photo = visiblePhotos[currentIndex];
+  lightboxImage.src = photo.image_url;
+  lightboxTitle.textContent = photo.title || '';
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+  lightboxImage.src = '';
+}
+
+function stepLightbox(dir) {
+  if (!visiblePhotos.length) return;
+  openLightbox((currentIndex + dir + visiblePhotos.length) % visiblePhotos.length);
+}
+
+document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+document.getElementById('lightboxPrev').addEventListener('click', () => stepLightbox(-1));
+document.getElementById('lightboxNext').addEventListener('click', () => stepLightbox(1));
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+});
+
+loadGallery();
+</script>
 <script src="script.js"></script>
 </body>
 </html>
