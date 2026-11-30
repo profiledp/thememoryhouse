@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="The Memory House Studio — cinematic wedding, portrait and family photography in Udaipur, Rajasthan." />
+  <meta name="description" content="The Memory House Studio — cinematic wedding, portrait, podcast and family photography in Udaipur, Rajasthan." />
   <title>The Memory House Studio | Moments, beautifully remembered</title>
   <meta name="theme-color" content="#0d0d0c">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230d0d0c'/><text x='50' y='66' font-family='Georgia' font-size='48' fill='%23c6a675' text-anchor='middle'>MH</text></svg>">
@@ -34,7 +34,7 @@
     <div class="hero-image" aria-hidden="true"></div>
     <div class="hero-overlay" aria-hidden="true"></div>
     <div class="hero-content">
-      <p class="eyebrow hero-eyebrow">UDAIPUR · INDIA &nbsp; / &nbsp; INDIAN WEDDING PHOTOGRAPHY</p>
+      <p class="eyebrow hero-eyebrow">UDAIPUR · INDIA &nbsp; / &nbsp; PHOTOGRAPHY & VIDEOGRAPHY</p>
       <h1>Frames of <em>forever.</em></h1>
       <p class="hero-sub">Every ritual, every emotion, every little detail —<br />captured with heart and remembered forever.</p>
       <div class="hero-actions">
@@ -42,7 +42,7 @@
         <a class="hero-secondary" href="contact.html">Plan your story</a>
       </div>
     </div>
-    <div class="hero-side-note">LOVE · LIGHT · LEGACY</div>
+    <div class="hero-side-note">PHOTOGRAPHY · VIDEOGRAPHY · PODCAST</div>
     <a class="scroll-cue" href="#intro"><span></span>SCROLL TO DISCOVER</a>
   </section>
 
@@ -65,7 +65,6 @@
     </div>
     
     <div class="home-gallery-grid" id="homeGalleryGrid">
-      <!-- Default fallbacks -->
       <a class="home-photo photo-tall" href="gallery.html" id="home-photo-1">
         <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85" alt="Wedding" loading="lazy">
         <span class="photo-caption"><small>WEDDINGS</small><strong>Where two stories become one</strong></span>
@@ -91,10 +90,10 @@
 
   <section class="testimonials">
     <p class="eyebrow">KIND WORDS</p>
-    <h2 style="font-family:var(--display);font-weight:400;font-size:clamp(2rem,4vw,3.4rem);margin:0;">What our <em>couples</em> say</h2>
+    <h2 style="font-family:var(--display);font-weight:400;font-size:clamp(2rem,4vw,3.4rem);margin:0;">What our <em>clients</em> say</h2>
     <div class="testimonial-grid">
       <div class="testimonial"><p>“They captured our wedding exactly as it felt — warm, joyful, and real.”</p><footer>Priya & Arjun · Udaipur</footer></div>
-      <div class="testimonial"><p>“The team was so easy to work with. The results were stunning.”</p><footer>Meera & Kabir · Jaipur</footer></div>
+      <div class="testimonial"><p>“The team was so easy to work with. The podcast setup at their studio is top-notch.”</p><footer>Rahul Sharma · Podcaster</footer></div>
       <div class="testimonial"><p>“Our family portraits feel like us — not posed, just honest.”</p><footer>The Sharma Family · Udaipur</footer></div>
     </div>
   </section>
@@ -109,13 +108,14 @@
     <div class="contact-copy">
       <p class="eyebrow">LET'S CREATE SOMETHING MEANINGFUL</p>
       <h2>Your story.<br /><em>Our lens.</em></h2>
-      <p>Have a celebration, portrait session or idea in mind? Tell us what you're dreaming of.</p>
+      <p>We offer Photography, Videography, Podcast recording, Studio Rental, and shoot beautiful Weddings, Kids & Families. Tell us what you're dreaming of.</p>
       <a class="contact-button" href="contact.html">Start an enquiry <span>↗</span></a>
     </div>
     <div class="contact-details">
-      <div><small>FOLLOW ALONG</small><a href="https://www.instagram.com/memoryhouse_studio/" target="_blank" rel="noopener noreferrer">@memoryhouse_studio ↗</a></div>
+      <div><small>PROPRIETOR</small><p>Prateek Kushwaha</p></div>
       <div><small>WHATSAPP / PHONE</small><a href="https://wa.me/918290281989" target="_blank" rel="noopener noreferrer">+91 82902 81989 ↗</a></div>
       <div><small>BASED IN</small><p>Shiv Colony, near Police Station,<br />Badgaon, Udaipur, Rajasthan 313011</p></div>
+      <div><small>FOLLOW ALONG</small><a href="https://www.instagram.com/memoryhouse_studio/" target="_blank" rel="noopener noreferrer">@memoryhouse_studio ↗</a></div>
     </div>
   </section>
 </main>
@@ -133,11 +133,10 @@
 <script src="supabase-client.js"></script>
 <script src="script.js"></script>
 
-<!-- Script to load latest images from Supabase on Homepage -->
 <script>
   async function loadHomeGallery() {
-    const { data } = await db.from('photos').select('*').order('created_at', { ascending: false }).limit(4);
-    if (!data || data.length === 0) return; // Keep Unsplash fallbacks if empty
+    const { data } = await db.from('photos').select('*').is('client_id', null).order('created_at', { ascending: false }).limit(4);
+    if (!data || data.length === 0) return; 
 
     const grid = document.getElementById('homeGalleryGrid');
     grid.innerHTML = data.map((p, i) => `
