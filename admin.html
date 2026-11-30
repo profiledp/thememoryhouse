@@ -22,8 +22,10 @@
     /* Layout */
     .topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,52px);position:sticky;top:0;background:#0c0d10ee;backdrop-filter:blur(10px);z-index:4}
     .wrap{max-width:1300px;margin:auto;padding:32px clamp(16px,4vw,48px)}
+    
+    /* Tabs */
     .tabs{display:flex;gap:20px;margin-bottom:30px;border-bottom:1px solid var(--line)}
-    .tab-btn{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--muted);padding:10px 0;font-size:15px}
+    .tab-btn{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--muted);padding:10px 0;font-size:15px;cursor:pointer}
     .tab-btn.active{color:var(--accent);border-color:var(--accent)}
     
     /* Components */
@@ -57,12 +59,16 @@
 </section>
 
 <section id="app" class="hidden">
-  <header class="topbar"><div class="brand" style="color:var(--accent)">THE MEMORY HOUSE <em>STUDIO</em></div><button class="secondary" id="logoutBtn">Logout</button></header>
+  <header class="topbar">
+    <div class="brand" style="color:var(--accent)">THE MEMORY HOUSE <em>STUDIO</em></div>
+    <button class="secondary" id="logoutBtn">Logout</button>
+  </header>
   
   <main class="wrap">
+    <!-- TABS -->
     <div class="tabs">
-      <button class="tab-btn active" id="tab-main">Studio Gallery (Public)</button>
-      <button class="tab-btn" id="tab-clients">Client Galleries (Private)</button>
+      <button class="tab-btn active" id="tab-main" type="button">Studio Gallery (Public)</button>
+      <button class="tab-btn" id="tab-clients" type="button">Client Galleries (Private)</button>
     </div>
 
     <!-- TAB 1: Main Studio Gallery -->
@@ -135,19 +141,24 @@ async function compressImage(file, maxWidth = 1600, quality = 0.82) {
 }
 function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); }
 
-/* --- Tabs Logic --- */
-$('tab-main').onclick = () => {
-  $('tab-main').classList.add('active'); $('tab-clients').classList.remove('active');
-  $('mainGalleryTab').classList.remove('hidden'); $('clientsTab').classList.add('hidden');
+/* --- TABS LOGIC (FIXED) --- */
+$('tab-main').addEventListener('click', () => {
+  $('tab-main').classList.add('active'); 
+  $('tab-clients').classList.remove('active');
+  $('mainGalleryTab').classList.remove('hidden'); 
+  $('clientsTab').classList.add('hidden');
   loadPublicPhotos();
-};
-$('tab-clients').onclick = () => {
-  $('tab-clients').classList.add('active'); $('tab-main').classList.remove('active');
-  $('clientsTab').classList.remove('hidden'); $('mainGalleryTab').classList.add('hidden');
-  loadClients();
-};
+});
 
-/* --- Tab 1: Public Photos Logic --- */
+$('tab-clients').addEventListener('click', () => {
+  $('tab-clients').classList.add('active'); 
+  $('tab-main').classList.remove('active');
+  $('clientsTab').classList.remove('hidden'); 
+  $('mainGalleryTab').classList.add('hidden');
+  loadClients();
+});
+
+/* --- TAB 1: PUBLIC PHOTOS --- */
 async function loadPublicPhotos() {
   const { data } = await db.from('photos').select('*').is('client_id', null).order('created_at', { ascending: false });
   const grid = $('photoGrid');
@@ -188,15 +199,13 @@ $('photoInput').addEventListener('change', async e => {
   e.target.value = ''; toast('Photos Uploaded!'); loadPublicPhotos();
 });
 
-/* --- Tab 2: Client Logic --- */
+/* --- TAB 2: CLIENTS --- */
 async function loadClients() {
   const { data } = await db.from('clients').select('*').order('created_at', { ascending: false });
   allClients = data || [];
   
-  // Populate Upload Dropdown
   $('uploadClientSelect').innerHTML = '<option value="">-- Select Client --</option>' + allClients.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
   
-  // Populate Table
   const tbody = $('clientList');
   if (!allClients.length) { tbody.innerHTML = '<tr><td colspan="3" style="color:var(--muted)">No clients created yet.</td></tr>'; return; }
   
@@ -206,7 +215,7 @@ async function loadClients() {
     <tr>
       <td style="font-weight:bold">${c.name}</td>
       <td>
-        <button class="secondary" onclick="navigator.clipboard.writeText('${baseUrl}?code=${c.secret_code}'); alert('Link Copied!')" style="font-size:12px">
+        <button class="secondary" onclick="navigator.clipboard.writeText('${baseUrl}?code=${c.secret_code}'); alert('Private Link Copied!')" style="font-size:12px">
           Copy Private Link
         </button>
       </td>
@@ -236,7 +245,7 @@ $('clientPhotoInput').addEventListener('change', async e => {
     await db.from('photos').insert({ title: file.name.split('.')[0], category: 'Client Album', image_url: urlData.publicUrl, client_id: clientId });
   }
   e.target.value = ''; toast('Private Photos Uploaded!');
-};
+});
 
 async function deleteClient(id) {
   if (!confirm('Delete this client and ALL their photos?')) return;
@@ -244,7 +253,7 @@ async function deleteClient(id) {
   toast('Client Deleted'); loadClients();
 }
 
-/* --- Auth & Init --- */
+/* --- AUTH --- */
 $('closePreview').onclick = () => { $('previewModal').classList.add('hidden'); $('previewImage').src = ''; };
 $('loginBtn').onclick = async () => {
   const { error } = await db.auth.signInWithPassword({ email: $('emailInput').value.trim(), password: $('passwordInput').value });
@@ -253,368 +262,6 @@ $('loginBtn').onclick = async () => {
 };
 $('logoutBtn').onclick = async () => { await db.auth.signOut(); location.reload(); };
 db.auth.getSession().then(({data:{session}}) => { if(session){ $('loginScreen').classList.add('hidden'); $('app').classList.remove('hidden'); loadPublicPhotos(); } });
-</script>
-</body>
-</html><!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Admin | The Memory House Studio</title>
-  <style>
-    :root{--bg:#0c0d10;--panel:#15171c;--panel2:#1d2026;--text:#f4f3ef;--muted:#9b9da5;--accent:#c7a77a;--line:#292c33}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
-    button,input,select{font:inherit}
-    button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:650}
-    .hidden{display:none!important}
-    #loginScreen{min-height:100vh;display:grid;place-items:center;padding:20px}
-    .login-card{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);padding:32px;border-radius:20px;text-align:center}
-    .login-card .brand-mark{display:inline-grid;place-items:center;width:52px;height:52px;border:1px solid var(--accent);color:var(--accent);font-family:Georgia,serif;font-size:22px;margin-bottom:14px}
-    .brand{letter-spacing:3px;color:var(--accent);font-size:12px;font-weight:800}
-    .login-card h1{font-size:25px;margin:10px 0}
-    .login-card p{color:var(--muted)}
-    .field{display:block;text-align:left;margin:18px 0}
-    .field span{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
-    .field input,.field select{width:100%;padding:13px;background:#101216;border:1px solid var(--line);border-radius:10px;color:var(--text);outline:none}
-    .primary{background:var(--accent);color:#17130e}
-    .secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-    .full{width:100%}
-    #app{min-height:100vh}
-    .topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,52px);position:sticky;top:0;background:#0c0d10ee;backdrop-filter:blur(10px);z-index:4}
-    .topbrand{font-size:13px;letter-spacing:2px;font-weight:800}
-    .topbrand em{color:var(--accent);font-style:normal}
-    .top-actions{display:flex;gap:10px}
-    .wrap{max-width:1300px;margin:auto;padding:32px clamp(16px,4vw,48px)}
-    .heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}
-    .heading h1{font-size:clamp(27px,4vw,40px);margin:7px 0}
-    .heading p{color:var(--muted);margin:0}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:25px}
-    .stat{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:14px}
-    .stat small{color:var(--muted)}
-    .stat strong{display:block;font-size:27px;margin-top:7px}
-    .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
-    .toolbar input,.toolbar select{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:10px}
-    .toolbar input{flex:1;min-width:190px}
-    .upload-box{border:1px dashed #555962;border-radius:14px;background:var(--panel);padding:24px;text-align:center;margin-bottom:22px}
-    .upload-box h3{margin:0 0 6px}
-    .upload-box p{color:var(--muted);font-size:13px;margin:0 0 15px}
-    .upload-box input{max-width:100%;color:var(--muted)}
-    .upload-box input[type=file]{width:100%}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-    .card{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px}
-    .thumb{height:210px;background:#222;position:relative}
-    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-    .card-body{padding:13px}
-    .card-title{font-weight:700;overflow-wrap:anywhere}
-    .meta{font-size:12px;color:var(--muted);margin:6px 0 12px}
-    .card-actions{display:flex;gap:8px}
-    .card-actions button{padding:8px 10px;font-size:12px}
-    .delete{background:#3a2023;color:#ffb5b5}
-    .empty{border:1px dashed var(--line);border-radius:14px;padding:45px 20px;text-align:center;color:var(--muted);grid-column:1/-1}
-    .hint{color:var(--muted);font-size:12px;margin-top:12px}
-    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#25282e;border:1px solid var(--line);padding:12px 18px;border-radius:12px;z-index:10;box-shadow:0 8px 30px #0006}
-    
-    /* Modal styles (Preview & Delete) */
-    .modal{position:fixed;inset:0;background:#000c;display:grid;place-items:center;padding:20px;z-index:8;backdrop-filter:blur(4px)}
-    .modal img{max-width:min(100%,1000px);max-height:85vh;object-fit:contain;border-radius:8px}
-    .modal-close{position:absolute;top:18px;right:18px}
-    .delete-modal{background:var(--panel);border:1px solid var(--line);padding:24px;border-radius:16px;text-align:center;max-width:320px;width:100%;box-shadow:0 10px 40px #0008}
-    .delete-modal h3{margin:0 0 10px;color:var(--danger);font-size:20px}
-    .delete-modal p{color:var(--muted);font-size:14px;margin:0 0 20px;line-height:1.5}
-    .delete-modal .actions{display:flex;gap:10px;justify-content:center}
-    .delete-modal .actions button{flex:1}
-    .btn-danger{background:#3a2023;color:#ffb5b5}
-    .btn-danger:hover{background:#4a282c}
-
-    @media(max-width:650px){
-      .heading{align-items:flex-start;flex-direction:column}
-      .stats{grid-template-columns:1fr 1fr}
-      .stat:last-child{grid-column:1/-1}
-      .topbar{height:62px}
-      .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-      .thumb{height:160px}
-      .card-body{padding:10px}
-      .card-actions button{flex:1}
-      .wrap{padding-top:24px}
-    }
-  </style>
-</head>
-<body>
-
-<section id="loginScreen">
-  <div class="login-card">
-    <div class="brand-mark">MH</div>
-    <div class="brand">THE MEMORY HOUSE STUDIO</div>
-    <h1>Admin Login</h1>
-    <p>Private photo management</p>
-    <label class="field">
-      <span>Admin email</span>
-      <input id="emailInput" type="email" placeholder="you@example.com" autocomplete="username">
-    </label>
-    <label class="field">
-      <span>Password</span>
-      <input id="passwordInput" type="password" placeholder="Enter admin password" autocomplete="current-password">
-    </label>
-    <button class="primary full" id="loginBtn">Login to Dashboard</button>
-    <p id="loginError" style="color:#ff8585;min-height:1.2em;margin:10px 0 0"></p>
-  </div>
-</section>
-
-<section id="app" class="hidden">
-  <header class="topbar">
-    <div class="topbrand">THE MEMORY HOUSE <em>STUDIO</em></div>
-    <div class="top-actions"><button class="secondary" id="logoutBtn">Logout</button></div>
-  </header>
-  <main class="wrap">
-    <div class="heading">
-      <div>
-        <div class="brand">PHOTO MANAGEMENT</div>
-        <h1>Gallery Dashboard</h1>
-        <p>Upload and organize your studio photographs.</p>
-      </div>
-    </div>
-    <div class="stats">
-      <div class="stat"><small>Total Photos</small><strong id="totalCount">0</strong></div>
-      <div class="stat"><small>Categories</small><strong id="categoryCount">0</strong></div>
-      <div class="stat"><small>Visible Results</small><strong id="visibleCount">0</strong></div>
-    </div>
-
-    <section class="upload-box">
-      <h3>Upload new photographs</h3>
-      <p>Images are compressed and uploaded to your cloud gallery.</p>
-      <label class="field" style="max-width:320px;margin:12px auto">
-        <span>Upload category</span>
-        <select id="uploadCategory">
-          <option>Wedding</option>
-          <option>Pre-Wedding</option>
-          <option>Couple</option>
-          <option>Portrait</option>
-          <option>Family</option>
-          <option>Kids</option>
-          <option>Maternity</option>
-          <option>Other</option>
-        </select>
-      </label>
-      <input type="file" id="photoInput" accept="image/*" multiple>
-      <div class="hint">JPG, PNG, WebP. Resized to 1600px before upload.</div>
-    </section>
-
-    <div class="toolbar">
-      <input id="searchInput" type="search" placeholder="Search by photo title…">
-      <select id="categoryFilter"><option value="all">All categories</option></select>
-      <select id="sortSelect">
-        <option value="newest">Newest first</option>
-        <option value="oldest">Oldest first</option>
-        <option value="title">Title A–Z</option>
-      </select>
-    </div>
-
-    <div class="grid" id="photoGrid"></div>
-  </main>
-</section>
-
-<!-- Preview Modal -->
-<div id="previewModal" class="modal hidden">
-  <button class="secondary modal-close" id="closePreview">Close ✕</button>
-  <img id="previewImage" alt="Photo preview">
-</div>
-
-<!-- Custom Delete Modal -->
-<div id="deleteModal" class="modal hidden">
-  <div class="delete-modal">
-    <h3>Delete Photo?</h3>
-    <p>Are you sure you want to permanently delete this photo? This action cannot be undone.</p>
-    <div class="actions">
-      <button class="secondary" id="cancelDeleteBtn">Cancel</button>
-      <button class="btn-danger" id="confirmDeleteBtn">Delete</button>
-    </div>
-  </div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-client.js"></script>
-
-<script>
-const $ = id => document.getElementById(id);
-let allPhotos = [];
-let photoToDelete = null; // Store the photo ID we want to delete
-
-async function compressImage(file, maxWidth = 1600, quality = 0.82) {
-  try {
-    const bitmap = await createImageBitmap(file);
-    const scale = Math.min(1, maxWidth / bitmap.width);
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.round(bitmap.width * scale);
-    canvas.height = Math.round(bitmap.height * scale);
-    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    return await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
-  } catch (err) { return file; }
-}
-
-function toast(msg) {
-  const t = document.createElement('div');
-  t.className = 'toast';
-  t.textContent = msg;
-  document.body.appendChild(t);
-  setTimeout(() => t.remove(), 2600);
-}
-
-function escapeHTML(s) {
-  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-}
-
-function render() {
-  const catSel = $('categoryFilter');
-  const current = catSel.value;
-  const cats = [...new Set(allPhotos.map(p => p.category).filter(Boolean))].sort();
-  catSel.innerHTML = '<option value="all">All categories</option>' + cats.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
-  if (cats.includes(current)) catSel.value = current;
-
-  $('totalCount').textContent = allPhotos.length;
-  $('categoryCount').textContent = cats.length;
-
-  const q = $('searchInput').value.toLowerCase();
-  let list = allPhotos.filter(p => (p.title || '').toLowerCase().includes(q) && (catSel.value === 'all' || p.category === catSel.value));
-
-  const sort = $('sortSelect').value;
-  if (sort === 'oldest') list.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
-  else if (sort === 'title') list.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
-  else list.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-
-  $('visibleCount').textContent = list.length;
-  const grid = $('photoGrid');
-
-  if (!list.length) {
-    grid.innerHTML = '<div class="empty">No photos yet.<br>Upload your first photo above.</div>';
-    return;
-  }
-
-  grid.innerHTML = list.map(p => `
-    <article class="card">
-      <div class="thumb"><img src="${p.image_url}" alt="${escapeHTML(p.title)}" loading="lazy"></div>
-      <div class="card-body">
-        <div class="card-title">${escapeHTML(p.title)}</div>
-        <div class="meta">${escapeHTML(p.category)} · ${new Date(p.created_at).toLocaleDateString()}</div>
-        <div class="card-actions">
-          <button class="secondary previewBtn" data-url="${p.image_url}">Preview</button>
-          <button class="delete deleteBtn" data-id="${p.id}" data-path="${p.image_url}">Delete</button>
-        </div>
-      </div>
-    </article>
-  `).join('');
-
-  grid.querySelectorAll('.previewBtn').forEach(btn => btn.onclick = () => {
-    $('previewImage').src = btn.dataset.url;
-    $('previewModal').classList.remove('hidden');
-  });
-
-  // Updated Delete Button Logic
-  grid.querySelectorAll('.deleteBtn').forEach(btn => btn.onclick = () => {
-    photoToDelete = { id: btn.dataset.id, path: btn.dataset.path };
-    $('deleteModal').classList.remove('hidden');
-  });
-}
-
-async function loadPhotos() {
-  const { data, error } = await db.from('photos').select('*').order('created_at', { ascending: false });
-  if (error) { toast('Load failed: ' + error.message); return; }
-  allPhotos = data || [];
-  render();
-}
-
-$('photoInput').addEventListener('change', async e => {
-  const files = [...e.target.files];
-  if (!files.length) return;
-  const category = $('uploadCategory').value;
-  let added = 0;
-
-  for (const file of files) {
-    if (!file.type.startsWith('image/')) continue;
-    const compressed = await compressImage(file);
-    const safeName = Date.now() + '-' + Math.random().toString(36).slice(2) + '.jpg';
-
-    const { error: upErr } = await db.storage.from('photos').upload(safeName, compressed, { contentType: 'image/jpeg' });
-    if (upErr) { toast('Upload failed: ' + upErr.message); continue; }
-
-    const { data: urlData } = db.storage.from('photos').getPublicUrl(safeName);
-    const { error: dbErr } = await db.from('photos').insert({
-      title: file.name.replace(/\.[^.]+$/, ''),
-      category: category,
-      image_url: urlData.publicUrl
-    });
-
-    if (dbErr) {
-      toast('DB insert failed: ' + dbErr.message);
-      await db.storage.from('photos').remove([safeName]);
-      continue;
-    }
-    added++;
-  }
-  e.target.value = '';
-  toast(`${added} photo(s) uploaded`);
-  loadPhotos();
-});
-
-$('searchInput').oninput = render;
-$('categoryFilter').onchange = render;
-$('sortSelect').onchange = render;
-
-// Preview Modal controls
-$('closePreview').onclick = () => { $('previewModal').classList.add('hidden'); $('previewImage').src = ''; };
-$('previewModal').onclick = e => { if (e.target === $('previewModal')) $('closePreview').click(); };
-
-// Custom Delete Modal Controls
-$('cancelDeleteBtn').onclick = () => {
-  $('deleteModal').classList.add('hidden');
-  photoToDelete = null;
-};
-
-$('confirmDeleteBtn').onclick = async () => {
-  if (!photoToDelete) return;
-  $('deleteModal').classList.add('hidden');
-
-  const url = photoToDelete.path;
-  const id = photoToDelete.id;
-  const marker = '/storage/v1/object/public/photos/';
-  const storagePath = url.includes(marker) ? url.split(marker)[1] : null;
-
-  if (storagePath) await db.storage.from('photos').remove([storagePath]);
-  const { error } = await db.from('photos').delete().eq('id', id);
-  
-  if (error) { toast('Delete failed: ' + error.message); return; }
-  toast('Photo deleted');
-  photoToDelete = null;
-  loadPhotos();
-};
-
-async function checkSession() {
-  const { data: { session } } = await db.auth.getSession();
-  if (session) {
-    $('loginScreen').classList.add('hidden');
-    $('app').classList.remove('hidden');
-    loadPhotos();
-  } else {
-    $('loginScreen').classList.remove('hidden');
-    $('app').classList.add('hidden');
-  }
-}
-
-$('loginBtn').onclick = async () => {
-  const email = $('emailInput').value.trim();
-  const password = $('passwordInput').value;
-  if (!email || !password) { $('loginError').textContent = 'Email and password required.'; return; }
-  $('loginError').textContent = '';
-  const { error } = await db.auth.signInWithPassword({ email, password });
-  if (error) { $('loginError').textContent = error.message; return; }
-  $('passwordInput').value = '';
-  checkSession();
-};
-
-$('passwordInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('loginBtn').click(); });
-$('logoutBtn').onclick = async () => { await db.auth.signOut(); checkSession(); };
-checkSession();
 </script>
 </body>
 </html>
