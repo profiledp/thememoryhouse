@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Private Gallery | The Memory House Studio</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{background:#0d0d0c;color:var(--paper);text-align:center;padding-top:0;margin:0}
+    
+    /* New Cover Hero Section */
+    .client-hero{position:relative;width:100%;height:60vh;min-height:400px;display:flex;align-items:center;justify-content:center;background:#111;overflow:hidden}
+    .client-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.6;filter:blur(2px)}
+    .client-hero-content{position:relative;z-index:2;padding:20px}
+    .client-hero-content h1{font-family:var(--display);font-size:clamp(2.5rem,6vw,5rem);margin:0 0 15px;color:#fff;letter-spacing:-1px}
+    .client-hero-content p{color:#ddd;font-size:16px;line-height:1.6;max-width:600px;margin:0 auto;font-style:italic}
+    
+    .gallery-page{padding:40px 6vw 60px;background:#0d0d0c}
+  </style>
+</head>
+<body>
+  
+  <header class="client-hero" id="clientHero">
+    <!-- Placeholder cover image -->
+    <img id="coverImage" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=80" alt="Cover">
+    <div class="client-hero-content">
+      <p class="eyebrow" style="color:var(--gold);letter-spacing:3px;font-size:10px">THE MEMORY HOUSE STUDIO</p>
+      <h1 id="clientName">Loading...</h1>
+      <p id="clientMessage" style="display:none"></p>
+      <p id="clientError" style="color:#ff8585;display:none;font-weight:bold">This link is invalid or has expired.</p>
+    </div>
+  </header>
+
+  <main class="gallery-page">
+    <div class="gallery-grid" id="clientGrid"></div>
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">×</button>
+    <img id="lightboxImage" src="" alt="Preview">
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const secretCode = urlParams.get('code');
+
+    if (!secretCode) {
+      document.getElementById('clientName').textContent = 'Invalid Link';
+      document.getElementById('clientError').style.display = 'block';
+      document.getElementById('coverImage').style.display = 'none';
+    } else {
+      loadClientGallery(secretCode);
+    }
+
+    async function loadClientGallery(code) {
+      // 1. Verify Client & Fetch Cover details
+      const { data: client, error: clientErr } = await db.from('clients').select('*').eq('secret_code', code).single();
+      
+      if (clientErr || !client) {
+        document.getElementById('clientName').textContent = 'Link Not Found';
+        document.getElementById('clientError').style.display = 'block';
+        document.getElementById('coverImage').style.display = 'none';
+        return;
+      }
+
+      // Set Text
+      document.getElementById('clientName').textContent = client.name;
+      
+      // Set Message (if admin added one)
+      if (client.custom_message) {
+        const msgEl = document.getElementById('clientMessage');
+        msgEl.textContent = `"${client.custom_message}"`;
+        msgEl.style.display = 'block';
+      }
+
+      // Set Cover Photo (if admin uploaded one)
+      if (client.cover_image_url) {
+        document.getElementById('coverImage').src = client.cover_image_url;
+      }
+
+      // 2. Load Client Photos
+      const { data: photos } = await db.from('photos').select('*').eq('client_id', client.id).order('created_at', { ascending: true });
+      
+      const grid = document.getElementById('clientGrid');
+      if (!photos || !photos.length) {
+        grid.innerHTML = '<p style="color:var(--muted);grid-column:1/-1">Your photos are being processed. Please check back soon.</p>';
+        return;
+      }
+
+      grid.innerHTML = photos.map(p => `
+        <button class="gallery-card" onclick="openLightbox('${p.image_url}')">
+          <img src="${p.image_url}" loading="lazy" alt="Client Photo">
+        </button>
+      `).join('');
+    }
+
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImage');
+    function openLightbox(url) { lbImg.src = url; lb.classList.add('open'); }
+    document.getElementById('lightboxClose').onclick = () => lb.classList.remove('open');
+    lb.onclick = e => { if (e.target === lb) lb.classList.remove('open'); };
+  </script>
+</body>
+</html>
