@@ -3,393 +3,99 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Admin | The Memory House Studio</title>
-  <style>
-    :root{--bg:#0c0d10;--panel:#15171c;--panel2:#1d2026;--text:#f4f3ef;--muted:#9b9da5;--accent:#c7a77a;--line:#292c33;--danger:#ef7070}
-    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
-    button,input,select,textarea{font:inherit} button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:650}
-    .hidden{display:none!important}
-    
-    /* Login */
-    #loginScreen{min-height:100vh;display:grid;place-items:center;padding:20px}
-    .login-card{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);padding:32px;border-radius:20px;text-align:center}
-    .login-card .brand-mark{display:inline-grid;place-items:center;width:52px;height:52px;border:1px solid var(--accent);color:var(--accent);font-family:Georgia,serif;font-size:22px;margin-bottom:14px}
-    .brand{letter-spacing:3px;color:var(--accent);font-size:12px;font-weight:800}
-    .field{display:block;text-align:left;margin:18px 0} .field span{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
-    .field input,.field select,.field textarea{width:100%;padding:13px;background:#101216;border:1px solid var(--line);border-radius:10px;color:var(--text);outline:none}
-    .field textarea{resize:vertical;min-height:80px}
-    
-    /* Layout */
-    .topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,52px);position:sticky;top:0;background:#0c0d10ee;backdrop-filter:blur(10px);z-index:4}
-    .wrap{max-width:1300px;margin:auto;padding:32px clamp(16px,4vw,48px)}
-    
-    /* Tabs */
-    .tabs{display:flex;gap:20px;margin-bottom:30px;border-bottom:1px solid var(--line)}
-    .tab-btn{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--muted);padding:10px 0;font-size:15px;cursor:pointer}
-    .tab-btn.active{color:var(--accent);border-color:var(--accent)}
-    
-    /* Components */
-    .primary{background:var(--accent);color:#17130e} .secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-    .full{width:100%} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-    .card{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px}
-    .thumb{height:210px;background:#222} .thumb img{width:100%;height:100%;object-fit:cover}
-    .card-body{padding:13px} .card-title{font-weight:700;overflow-wrap:anywhere} .meta{font-size:12px;color:var(--muted);margin:6px 0 12px}
-    
-    .upload-box,.client-box{border:1px dashed #555962;border-radius:14px;background:var(--panel);padding:24px;margin-bottom:22px}
-    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#25282e;border:1px solid var(--line);padding:12px 18px;border-radius:12px;z-index:10;box-shadow:0 8px 30px #0006}
-    .modal{position:fixed;inset:0;background:#000c;display:grid;place-items:center;padding:20px;z-index:8;backdrop-filter:blur(4px)}
-    .modal-close{position:absolute;top:18px;right:18px}
-    
-    /* Table */
-    .table-responsive{overflow-x:auto;width:100%}
-    .client-table{width:100%;border-collapse:collapse;margin-top:15px;font-size:14px;min-width:600px}
-    .client-table th,.client-table td{padding:15px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
-    .client-table th{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:1px;text-transform:uppercase}
-    
-    /* Custom File Input */
-    .file-upload-wrapper{position:relative;overflow:hidden;display:block;width:100%;margin-bottom:10px}
-    .file-upload-wrapper input[type=file]{position:absolute;font-size:100px;right:0;top:0;opacity:0;cursor:pointer}
-    .file-upload-btn{display:block;text-align:center;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--muted);cursor:pointer;transition:0.2s;font-size:13px;font-weight:normal}
-    .file-upload-btn:hover{border-color:var(--accent);color:var(--accent)}
-
-    @media(max-width:650px){
-      .header-grid{grid-template-columns:1fr!important}
-    }
-  </style>
+  <title>About | The Memory House Studio</title>
+  <meta name="description" content="Learn about The Memory House Studio, our photography approach and the stories we capture in Udaipur.">
+  <meta name="theme-color" content="#2b211f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230d0d0c'/><text x='50' y='66' font-family='Georgia' font-size='48' fill='%23c6a675' text-anchor='middle'>MH</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="about.css">
 </head>
 <body>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">MH</span>
+    <span class="brand-name">THE MEMORY HOUSE<small>STUDIO</small></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav class="nav" id="navMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html" aria-current="page">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+    <a href="client-login.html" class="nav-client" style="border:1px solid var(--gold); padding:8px 12px; color:var(--gold)">Client Access</a>
+    <a href="admin.html" class="nav-admin">Admin</a>
+  </nav>
+  <a class="header-cta" href="https://www.instagram.com/memoryhouse_studio/" target="_blank" rel="noopener noreferrer">Let's connect ↗</a>
+</header>
 
-<!-- LOGIN -->
-<section id="loginScreen">
-  <div class="login-card">
-    <div class="brand-mark">MH</div><div class="brand">THE MEMORY HOUSE STUDIO</div>
-    <h1>Admin Login</h1>
-    <label class="field"><span>Admin email</span><input id="emailInput" type="email" placeholder="you@example.com"></label>
-    <label class="field"><span>Password</span><input id="passwordInput" type="password" placeholder="Password"></label>
-    <button class="primary full" id="loginBtn">Login</button>
-    <p id="loginError" style="color:#ff8585;min-height:1.2em;margin:10px 0 0"></p>
-  </div>
-</section>
-
-<!-- DASHBOARD -->
-<section id="app" class="hidden">
-  <header class="topbar">
-    <div class="brand" style="color:var(--accent)">THE MEMORY HOUSE <em>STUDIO</em></div>
-    <button class="secondary" id="logoutBtn">Logout</button>
-  </header>
-  
-  <main class="wrap">
-    <!-- TABS -->
-    <div class="tabs">
-      <button class="tab-btn active" id="tab-main" type="button">Studio Gallery (Public)</button>
-      <button class="tab-btn" id="tab-clients" type="button">Client Galleries (Private)</button>
+<main class="about-page">
+  <section class="about-hero">
+    <div class="about-hero-shade"></div>
+    <div class="about-hero-content">
+      <p class="eyebrow">OUR STORY · UDAIPUR</p>
+      <h1>Made to remember.<br><em>Made with feeling.</em></h1>
+      <p>Every frame is an invitation to revisit a moment, an emotion, a story.</p>
     </div>
+  </section>
 
-    <!-- TAB 1: Public -->
-    <div id="mainGalleryTab">
-      <h1>Studio Dashboard</h1>
-      <section class="upload-box">
-        <h3>Upload Public Photos</h3>
-        <label class="field" style="max-width:320px;margin:12px 0"><span>Category</span>
-          <select id="uploadCategory">
-            <option>Wedding</option><option>Pre-Wedding</option><option>Couple</option>
-            <option>Portrait</option><option>Family</option><option>Other</option>
-          </select>
-        </label>
-        <div class="file-upload-wrapper">
-          <div class="file-upload-btn" id="publicPhotosFileName">Click to Browse Public Photos</div>
-          <input type="file" id="photoInput" accept="image/*" multiple onchange="document.getElementById('publicPhotosFileName').innerText = this.files.length > 0 ? this.files.length + ' Photos Selected' : 'Click to Browse Public Photos'">
-        </div>
-      </section>
-      <div class="grid" id="photoGrid"></div>
+  <section class="about-intro section-pad">
+    <div class="about-label">
+      <p class="eyebrow">THE MEMORY HOUSE STUDIO</p>
+      <h2>Photography is more than what we <em>see.</em></h2>
     </div>
-
-    <!-- TAB 2: Client Galleries -->
-    <div id="clientsTab" class="hidden">
-      <h1>Client Management</h1>
-      
-      <!-- Create Client Box -->
-      <section class="client-box">
-        <h3>Create New Client Album</h3>
-        <div class="header-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px">
-          <label class="field" style="margin:0"><span>Client Name (e.g. Deepak Vs Renu)</span>
-            <input id="newClientName" type="text" placeholder="Enter names">
-          </label>
-          <label class="field" style="margin:0"><span>Cover Photo (Optional)</span>
-            <div class="file-upload-wrapper">
-              <div class="file-upload-btn" id="coverFileName">Choose Cover Image...</div>
-              <input id="newClientCover" type="file" accept="image/*" onchange="document.getElementById('coverFileName').innerText = this.files[0] ? this.files[0].name : 'Choose Cover Image...'">
-            </div>
-          </label>
-        </div>
-        <label class="field" style="margin-top:15px"><span>Custom Comment/Message for Client Page</span>
-          <textarea id="newClientMessage" placeholder="e.g., Your beautiful journey begins here. Thank you for choosing us!"></textarea>
-        </label>
-        <button class="primary" id="createClientBtn" style="width:100%">Create Client Album</button>
-      </section>
-
-      <!-- Upload Client Photos Box -->
-      <section style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:22px">
-        <h3 style="margin-top:0">Upload Photos to Client Album</h3>
-        <p style="color:var(--muted);font-size:13px;margin-bottom:15px">Select a client from the list below and choose their photos.</p>
-        
-        <label class="field" style="margin:0 0 15px 0"><span>Select Client</span>
-          <select id="uploadClientSelect">
-            <option value="">-- Loading Clients... --</option>
-          </select>
-        </label>
-        
-        <div class="file-upload-wrapper">
-          <div class="file-upload-btn" id="clientPhotosFileName">Click to Browse Client Photos (Multiple allowed)</div>
-          <input id="clientPhotoInput" type="file" accept="image/*" multiple onchange="document.getElementById('clientPhotosFileName').innerText = this.files.length > 0 ? this.files.length + ' Photos Selected' : 'Click to Browse Client Photos'">
-        </div>
-      </section>
-
-      <!-- Client List Table -->
-      <section style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px">
-        <h3>Your Clients</h3>
-        <div class="table-responsive">
-          <table class="client-table">
-            <thead>
-              <tr><th>Client Name</th><th>Private Gallery Link</th><th>Actions</th></tr>
-            </thead>
-            <tbody id="clientList">
-              <tr><td colspan="3" style="color:var(--muted)">Loading...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+    <div class="about-text">
+      <p>At The Memory House Studio, led by Prateek Kushwaha, we believe photographs are keepsakes of the feelings, people and moments that make life special. Our approach is thoughtful, story-led and attentive to the little details.</p>
+      <p>From grand celebrations to professional podcast recordings and quiet portraits, we aim to create content that feels natural today and meaningful for years to come.</p>
+      <a class="text-link" href="gallery.html">Explore our gallery ↗</a>
     </div>
-  </main>
-</section>
+  </section>
 
-<!-- Preview Modal -->
-<div id="previewModal" class="modal hidden">
-  <button class="secondary modal-close" id="closePreview">Close ✕</button>
-  <img id="previewImage" style="max-width:90vw;max-height:85vh;object-fit:contain;border-radius:8px">
-</div>
+  <section class="about-image-band">
+    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85" alt="Wedding celebration captured in a warm, cinematic style" loading="lazy">
+  </section>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-client.js"></script>
-<script>
-const $ = id => document.getElementById(id);
-let allClients = [];
+  <section class="about-services section-pad">
+    <p class="eyebrow">WHAT WE OFFER</p>
+    <h2>Stories in every <em>frame.</em></h2>
+    <div class="about-service-grid">
+      <article><span>01</span><h3>Photography</h3><p>Weddings, celebrations, rituals, details and real emotions.</p></article>
+      <article><span>02</span><h3>Videography</h3><p>Cinematic videos that capture the true feeling of the moment.</p></article>
+      <article><span>03</span><h3>Podcast</h3><p>Professional audio and video recording for your podcasts.</p></article>
+      <article><span>04</span><h3>Studio Rental</h3><p>State-of-the-art studio space available for your next shoot.</p></article>
+      <article><span>05</span><h3>Wedding Shoot</h3><p>Capturing two people, their connection and their beautiful story.</p></article>
+      <article><span>06</span><h3>Kids & Family</h3><p>The everyday bonds and joyful milestones worth keeping.</p></article>
+    </div>
+  </section>
 
-async function compressImage(file, maxWidth = 1600, quality = 0.82) {
-  try {
-    const bitmap = await createImageBitmap(file);
-    const scale = Math.min(1, maxWidth / bitmap.width);
-    const canvas = document.createElement('canvas'); canvas.width = Math.round(bitmap.width * scale); canvas.height = Math.round(bitmap.height * scale);
-    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    return await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
-  } catch (err) { return file; }
-}
-function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); }
+  <section class="about-end">
+    <p class="eyebrow">LET'S PRESERVE YOUR MOMENTS</p>
+    <h2>Your story deserves<br><em>to be remembered.</em></h2>
+    <a class="contact-button" href="contact.html">Get in touch ↗</a>
+  </section>
+</main>
 
-/* --- TABS --- */
-$('tab-main').addEventListener('click', () => {
-  $('tab-main').classList.add('active'); $('tab-clients').classList.remove('active');
-  $('mainGalleryTab').classList.remove('hidden'); $('clientsTab').classList.add('hidden');
-  loadPublicPhotos();
-});
-$('tab-clients').addEventListener('click', () => {
-  $('tab-clients').classList.add('active'); $('tab-main').classList.remove('active');
-  $('clientsTab').classList.remove('hidden'); $('mainGalleryTab').classList.add('hidden');
-  loadClients();
-});
+<footer class="footer">
+  <a class="brand brand-footer" href="index.html">
+    <span class="brand-mark">MH</span>
+    <span class="brand-name">THE MEMORY HOUSE<small>STUDIO</small></span>
+  </a>
+  <p>Photographs made to be remembered.</p>
+  <small>© <span id="year"></span> The Memory House Studio. All rights reserved.</small>
+</footer>
 
-/* --- TAB 1: PUBLIC PHOTOS --- */
-async function loadPublicPhotos() {
-  const { data, error } = await db.from('photos').select('*').is('client_id', null).order('created_at', { ascending: false });
-  const grid = $('photoGrid');
-  if (error) { grid.innerHTML = `<p style="color:red">Error: ${error.message}</p>`; return; }
-  
-  if (!data || !data.length) { grid.innerHTML = '<p style="color:var(--muted)">No public photos yet.</p>'; return; }
-  
-  grid.innerHTML = data.map(p => `
-    <article class="card">
-      <div class="thumb"><img src="${p.image_url}" loading="lazy"></div>
-      <div class="card-body">
-        <div class="card-title">${p.title}</div><div class="meta">${p.category}</div>
-        <div style="display:flex;gap:8px">
-          <button class="secondary previewBtn" data-url="${p.image_url}" style="flex:1">View</button>
-          <button class="secondary deleteBtn" data-id="${p.id}" data-path="${p.image_url}" style="background:#3a2023;color:#ffb5b5;flex:1">Delete</button>
-        </div>
-      </div>
-    </article>
-  `).join('');
+<a href="https://wa.me/918290281989?text=Hello%20The%20Memory%20House%20Studio%2C%20I%20would%20like%20to%20enquire%20about%20your%20services."
+   class="whatsapp-float" target="_blank" rel="noopener noreferrer"
+   aria-label="Chat with The Memory House Studio on WhatsApp">
+  <span class="whatsapp-pulse" aria-hidden="true"></span>
+  <svg class="whatsapp-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path fill="#fff" d="M16.03 3.2A12.5 12.5 0 0 0 5.3 22.28L3.7 28.4l6.28-1.64a12.48 12.48 0 0 0 6.03 1.54h.01c6.9 0 12.54-5.63 12.54-12.55A12.46 12.46 0 0 0 16.03 3.2Zm0 22.84h-.01a10.4 10.4 0 0 1-5.3-1.45l-.38-.23-3.95 1.04 1.05-3.84-.25-.4a10.38 10.38 0 0 1-1.6-5.55c0-5.75 4.68-10.43 10.44-10.43a10.36 10.36 0 0 1 7.39 3.06 10.35 10.35 0 0 1 3.05 7.37c0 5.76-4.68 10.43-10.44 10.43Zm5.73-7.8c-.31-.16-1.83-.9-2.11-1-.28-.1-.49-.16-.7.16-.21.31-.81 1-.99 1.2-.18.2-.36.23-.67.08-.31-.16-1.29-.48-2.46-1.53-.91-.8-1.52-1.79-1.7-2.1-.18-.31-.02-.47.13-.62.14-.15.31-.39.46-.59.15-.2.21-.36.31-.54.1-.18.05-.34-.03-.49-.07-.15-.71-1.71-.97-2.34-.26-.62-.52-.52-.71-.53-.9-.53-.19 0-.55.07-.84.38-.29.31-1.1 1.07-1.1 2.6s1.12 3.01 1.27 3.21c.15.2 2.21 3.39 5.36 4.75.75.32 1.33.52 1.78.66.75.24 1.43.21 1.97.12.6-.09 1.83-.75 2.09-1.48.26-.73.26-1.35.18-1.48-.07-.13-.27-.2-.56-.35Z"/>
+  </svg>
+  <span class="whatsapp-label">Chat with us</span>
+</a>
 
-  grid.querySelectorAll('.previewBtn').forEach(b => b.onclick = () => { $('previewImage').src = b.dataset.url; $('previewModal').classList.remove('hidden'); });
-  grid.querySelectorAll('.deleteBtn').forEach(b => b.onclick = async () => {
-    if (!confirm('Delete this public photo?')) return;
-    const marker = '/storage/v1/object/public/photos/'; const path = b.dataset.path.includes(marker) ? b.dataset.path.split(marker)[1] : null;
-    if (path) await db.storage.from('photos').remove([path]);
-    await db.from('photos').delete().eq('id', b.dataset.id);
-    loadPublicPhotos(); toast('Deleted');
-  });
-}
-
-$('photoInput').addEventListener('change', async e => {
-  const files = [...e.target.files]; if (!files.length) return;
-  toast('Uploading...');
-  for (const file of files) {
-    if (!file.type.startsWith('image/')) continue;
-    const compressed = await compressImage(file); const safeName = Date.now() + '-' + Math.random().toString(36).slice(2) + '.jpg';
-    await db.storage.from('photos').upload(safeName, compressed, { contentType: 'image/jpeg' });
-    const { data: urlData } = db.storage.from('photos').getPublicUrl(safeName);
-    await db.from('photos').insert({ title: file.name.split('.')[0], category: $('uploadCategory').value, image_url: urlData.publicUrl, client_id: null });
-  }
-  e.target.value = ''; $('publicPhotosFileName').innerText = 'Click to Browse Public Photos'; toast('Photos Uploaded!'); loadPublicPhotos();
-});
-
-/* --- TAB 2: CLIENTS --- */
-async function loadClients() {
-  // 1. Fetch clients
-  const { data, error } = await db.from('clients').select('*').order('created_at', { ascending: false });
-  
-  if (error) {
-    console.error(error);
-    $('uploadClientSelect').innerHTML = '<option value="">Error loading clients</option>';
-    $('clientList').innerHTML = `<tr><td colspan="3" style="color:red">Database Error: ${error.message}</td></tr>`;
-    return;
-  }
-
-  allClients = data || [];
-  
-  // 2. Populate Dropdown safely
-  const selectEl = $('uploadClientSelect');
-  selectEl.innerHTML = '<option value="">-- Select Client --</option>';
-  allClients.forEach(c => {
-    const opt = document.createElement('option');
-    opt.value = c.id;
-    opt.textContent = c.name;
-    selectEl.appendChild(opt);
-  });
-  
-  // 3. Populate Table
-  const tbody = $('clientList');
-  if (!allClients.length) { 
-    tbody.innerHTML = '<tr><td colspan="3" style="color:var(--muted)">No clients created yet. Create one above!</td></tr>'; 
-    return; 
-  }
-  
-  const baseUrl = window.location.origin + window.location.pathname.replace('admin.html', 'client-gallery.html');
-  
-  tbody.innerHTML = allClients.map(c => `
-    <tr>
-      <td style="font-weight:bold">${c.name}</td>
-      <td>
-        <button class="secondary" onclick="navigator.clipboard.writeText('${baseUrl}?code=${c.secret_code}'); alert('Private Link Copied!')" style="font-size:12px;padding:8px 12px">
-          Copy Link
-        </button>
-      </td>
-      <td><button style="color:var(--danger);background:none;padding:0" onclick="deleteClient('${c.id}')">Delete</button></td>
-    </tr>
-  `).join('');
-}
-
-$('createClientBtn').onclick = async () => {
-  const name = $('newClientName').value.trim();
-  const message = $('newClientMessage').value.trim();
-  const coverFile = $('newClientCover').files[0];
-  
-  if (!name) return alert('Enter client name');
-  
-  $('createClientBtn').textContent = 'Creating...';
-  $('createClientBtn').disabled = true;
-  let coverUrl = null;
-
-  try {
-    if (coverFile) {
-      const compressed = await compressImage(coverFile);
-      const safeName = 'cover-' + Date.now() + '.jpg';
-      await db.storage.from('photos').upload(safeName, compressed, { contentType: 'image/jpeg' });
-      const { data: urlData } = db.storage.from('photos').getPublicUrl(safeName);
-      coverUrl = urlData.publicUrl;
-    }
-
-    const secret = Math.random().toString(36).substring(2, 10).toUpperCase();
-    const { error } = await db.from('clients').insert({ 
-      name: name, 
-      secret_code: secret,
-      custom_message: message || null,
-      cover_image_url: coverUrl
-    });
-
-    if (error) throw error;
-
-    // Reset Form
-    $('newClientName').value = ''; 
-    $('newClientMessage').value = '';
-    $('newClientCover').value = '';
-    $('coverFileName').innerText = 'Choose Cover Image...';
-    toast('Client Album Created!'); 
-    loadClients(); // Reload list & dropdown
-  } catch (err) {
-    alert('Error creating client: ' + err.message);
-  } finally {
-    $('createClientBtn').textContent = 'Create Client Album';
-    $('createClientBtn').disabled = false;
-  }
-};
-
-$('clientPhotoInput').addEventListener('change', async e => {
-  const clientId = $('uploadClientSelect').value;
-  if (!clientId) { alert('Please select a client from the dropdown first!'); e.target.value=''; return; }
-  
-  const files = [...e.target.files]; if (!files.length) return;
-  toast('Uploading client photos...');
-  
-  for (const file of files) {
-    if (!file.type.startsWith('image/')) continue;
-    const compressed = await compressImage(file); 
-    const safeName = 'private-' + Date.now() + '-' + Math.random().toString(36).slice(2) + '.jpg';
-    
-    const { error: upErr } = await db.storage.from('photos').upload(safeName, compressed, { contentType: 'image/jpeg' });
-    if (upErr) { toast('Upload error: ' + upErr.message); continue; }
-
-    const { data: urlData } = db.storage.from('photos').getPublicUrl(safeName);
-    const { error: dbErr } = await db.from('photos').insert({ 
-      title: file.name.split('.')[0], 
-      category: 'Client Album', 
-      image_url: urlData.publicUrl, 
-      client_id: clientId 
-    });
-    if (dbErr) { toast('DB error: ' + dbErr.message); }
-  }
-  
-  e.target.value = ''; 
-  $('clientPhotosFileName').innerText = 'Click to Browse Client Photos (Multiple allowed)';
-  toast('Private Photos Uploaded!');
-});
-
-async function deleteClient(id) {
-  if (!confirm('Are you sure? This will delete the client and ALL their private photos!')) return;
-  await db.from('clients').delete().eq('id', id);
-  toast('Client Deleted'); 
-  loadClients();
-}
-
-/* --- AUTH --- */
-$('closePreview').onclick = () => { $('previewModal').classList.add('hidden'); $('previewImage').src = ''; };
-$('previewModal').onclick = e => { if (e.target === $('previewModal')) $('closePreview').click(); };
-
-$('loginBtn').onclick = async () => {
-  const { error } = await db.auth.signInWithPassword({ email: $('emailInput').value.trim(), password: $('passwordInput').value });
-  if (error) { $('loginError').textContent = error.message; return; }
-  $('loginScreen').classList.add('hidden'); $('app').classList.remove('hidden'); loadPublicPhotos();
-};
-
-$('logoutBtn').onclick = async () => { await db.auth.signOut(); location.reload(); };
-
-db.auth.getSession().then(({data:{session}}) => { 
-  if(session){ 
-    $('loginScreen').classList.add('hidden'); 
-    $('app').classList.remove('hidden'); 
-    loadPublicPhotos(); 
-  } 
-});
-</script>
+<script src="script.js"></script>
 </body>
 </html>
