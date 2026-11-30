@@ -11,6 +11,7 @@
     button,input,select,textarea{font:inherit} button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:650}
     .hidden{display:none!important}
     
+    /* Login */
     #loginScreen{min-height:100vh;display:grid;place-items:center;padding:20px}
     .login-card{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);padding:32px;border-radius:20px;text-align:center}
     .login-card .brand-mark{display:inline-grid;place-items:center;width:52px;height:52px;border:1px solid var(--accent);color:var(--accent);font-family:Georgia,serif;font-size:22px;margin-bottom:14px}
@@ -19,13 +20,16 @@
     .field input,.field select,.field textarea{width:100%;padding:13px;background:#101216;border:1px solid var(--line);border-radius:10px;color:var(--text);outline:none}
     .field textarea{resize:vertical;min-height:80px}
     
+    /* Layout */
     .topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,52px);position:sticky;top:0;background:#0c0d10ee;backdrop-filter:blur(10px);z-index:4}
     .wrap{max-width:1300px;margin:auto;padding:32px clamp(16px,4vw,48px)}
     
+    /* Tabs */
     .tabs{display:flex;gap:20px;margin-bottom:30px;border-bottom:1px solid var(--line)}
     .tab-btn{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--muted);padding:10px 0;font-size:15px;cursor:pointer}
     .tab-btn.active{color:var(--accent);border-color:var(--accent)}
     
+    /* Components */
     .primary{background:var(--accent);color:#17130e} .secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
     .full{width:100%} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
     .card{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px}
@@ -33,20 +37,15 @@
     .card-body{padding:13px} .card-title{font-weight:700;overflow-wrap:anywhere} .meta{font-size:12px;color:var(--muted);margin:6px 0 12px}
     
     .upload-box,.client-box{border:1px dashed #555962;border-radius:14px;background:var(--panel);padding:24px;margin-bottom:22px}
-    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#25282e;border:1px solid var(--line);padding:12px 18px;border-radius:12px;z-index:10;box-shadow:0 8px 30px #0006;font-size:14px}
     
-    .client-table{width:100%;border-collapse:collapse;margin-top:15px;font-size:14px;min-width:600px}
-    .client-table th,.client-table td{padding:15px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
-    .client-table th{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:1px;text-transform:uppercase}
-    
-    /* FIX FOR DOUBLE BOX - Hides the default ugly file input completely */
+    /* FIX: Removed the extra default file input box */
     .file-upload-wrapper { position: relative; display: block; width: 100%; margin-bottom: 10px; overflow: hidden; }
     .file-upload-wrapper input[type=file] { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 2; }
     .file-upload-btn { display: block; text-align: center; padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; color: var(--muted); cursor: pointer; transition: 0.2s; font-size: 13px; font-weight: normal; }
     .file-upload-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Error Box */
-    .error-box { display: none; background: #3a2023; color: #ffb5b5; border: 1px solid #5a2c30; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; }
+    /* FIX: Big Red Error Box */
+    #clientErrorBox { display: none; background: #3a2023; color: #ffb5b5; border: 2px solid #ef7070; padding: 15px; border-radius: 8px; margin-bottom: 20px; font-size: 15px; font-weight: bold; text-align: center; }
     
     .btn-delete{background:#3a2023;color:#ffb5b5;padding:8px 12px;font-size:12px;border-radius:8px;transition:0.2s}
     .btn-delete:hover{background:#4a282c}
@@ -79,7 +78,7 @@
       <button class="tab-btn" id="tab-clients" type="button">Client Galleries (Private)</button>
     </div>
 
-    <!-- TAB 1: Public Gallery -->
+    <!-- TAB 1 -->
     <div id="mainGalleryTab">
       <h1>Studio Dashboard</h1>
       <section class="upload-box">
@@ -98,12 +97,12 @@
       <div class="grid" id="photoGrid"></div>
     </div>
 
-    <!-- TAB 2: Client Galleries -->
+    <!-- TAB 2 -->
     <div id="clientsTab" class="hidden">
       <h1>Client Management</h1>
       
-      <!-- ERROR BOX -->
-      <div id="clientErrorBox" class="error-box"></div>
+      <!-- ERROR BOX ADDED HERE -->
+      <div id="clientErrorBox"></div>
 
       <section class="client-box">
         <h3>Create New Client Album</h3>
@@ -143,12 +142,12 @@
       <section style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px">
         <h3>Your Clients</h3>
         <div style="overflow-x:auto;width:100%">
-          <table class="client-table">
+          <table class="client-table" style="width:100%;border-collapse:collapse;margin-top:15px;font-size:14px;min-width:600px">
             <thead>
-              <tr><th>Client Name</th><th>Private Gallery Link</th><th>Actions</th></tr>
+              <tr><th style="padding:15px 10px;text-align:left;border-bottom:1px solid var(--line);color:var(--muted)">Client Name</th><th style="padding:15px 10px;text-align:left;border-bottom:1px solid var(--line);color:var(--muted)">Private Gallery Link</th><th style="padding:15px 10px;text-align:left;border-bottom:1px solid var(--line);color:var(--muted)">Actions</th></tr>
             </thead>
             <tbody id="clientList">
-              <tr><td colspan="3" style="color:var(--muted)">Loading...</td></tr>
+              <tr><td colspan="3" style="padding:15px 10px;color:var(--muted)">Loading...</td></tr>
             </tbody>
           </table>
         </div>
@@ -172,8 +171,8 @@ async function compressImage(file, maxWidth = 1600, quality = 0.82) {
     return await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
   } catch (err) { return file; }
 }
-function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); }
-function showError(msg) { const box = $('clientErrorBox'); box.textContent = msg; box.style.display = 'block'; setTimeout(() => { box.style.display = 'none'; }, 8000); }
+function toast(msg) { const t = document.createElement('div'); t.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#25282e;border:1px solid #333;padding:12px 18px;border-radius:12px;z-index:10;color:white;font-size:14px'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); }
+function showError(msg) { const box = $('clientErrorBox'); box.textContent = msg; box.style.display = 'block'; }
 
 /* --- TABS --- */
 $('tab-main').addEventListener('click', () => {
@@ -187,7 +186,7 @@ $('tab-clients').addEventListener('click', () => {
   loadClients();
 });
 
-/* --- TAB 1: PUBLIC --- */
+/* --- PUBLIC PHOTOS --- */
 async function loadPublicPhotos() {
   const { data, error } = await db.from('photos').select('*').is('client_id', null).order('created_at', { ascending: false });
   const grid = $('photoGrid');
@@ -228,15 +227,15 @@ $('photoInput').addEventListener('change', async e => {
   e.target.value = ''; $('publicPhotosFileName').innerText = 'Click to Browse Public Photos'; toast('Photos Uploaded!'); loadPublicPhotos();
 });
 
-/* --- TAB 2: CLIENTS --- */
+/* --- CLIENTS --- */
 async function loadClients() {
-  $('clientErrorBox').style.display = 'none';
+  $('clientErrorBox').style.display = 'none'; // Hide error box on load
+  
   const { data, error } = await db.from('clients').select('*').order('created_at', { ascending: false });
   
   if (error) {
-    console.error(error);
-    showError("Database Error: " + error.message + ". Did you run the SQL setup?");
-    $('uploadClientSelect').innerHTML = '<option value="">-- Database Error --</option>';
+    showError("Supabase Error: " + error.message + ". Please run the SQL code again.");
+    $('uploadClientSelect').innerHTML = '<option value="">-- Error --</option>';
     $('clientList').innerHTML = `<tr><td colspan="3" style="color:red">Error: ${error.message}</td></tr>`;
     return;
   }
@@ -259,16 +258,16 @@ async function loadClients() {
   
   const tbody = $('clientList');
   if (!allClients.length) { 
-    tbody.innerHTML = '<tr><td colspan="3" style="color:var(--muted)">No clients created yet.</td></tr>'; 
+    tbody.innerHTML = '<tr><td colspan="3" style="padding:15px 10px;color:var(--muted)">No clients created yet.</td></tr>'; 
     return; 
   }
   
   const baseUrl = window.location.origin + window.location.pathname.replace('admin.html', 'client-gallery.html');
   tbody.innerHTML = allClients.map(c => `
     <tr>
-      <td style="font-weight:bold">${c.name}</td>
-      <td><button class="secondary" onclick="navigator.clipboard.writeText('${baseUrl}?code=${c.secret_code}'); alert('Link Copied!')" style="font-size:12px;padding:8px 12px">Copy Link</button></td>
-      <td><button class="btn-delete" onclick="deleteClient('${c.id}')">Delete</button></td>
+      <td style="padding:15px 10px;border-bottom:1px solid var(--line);font-weight:bold">${c.name}</td>
+      <td style="padding:15px 10px;border-bottom:1px solid var(--line)"><button class="secondary" onclick="navigator.clipboard.writeText('${baseUrl}?code=${c.secret_code}'); alert('Link Copied!')" style="font-size:12px;padding:8px 12px">Copy Link</button></td>
+      <td style="padding:15px 10px;border-bottom:1px solid var(--line)"><button class="btn-delete" onclick="deleteClient('${c.id}')">Delete</button></td>
     </tr>
   `).join('');
 }
@@ -282,26 +281,29 @@ $('createClientBtn').onclick = async () => {
   
   $('createClientBtn').textContent = 'Creating...';
   $('createClientBtn').disabled = true;
+  $('clientErrorBox').style.display = 'none'; // Hide old errors
+  
   let coverUrl = null;
 
   try {
     if (coverFile) {
       const compressed = await compressImage(coverFile);
       const safeName = 'cover-' + Date.now() + '.jpg';
-      await db.storage.from('photos').upload(safeName, compressed, { contentType: 'image/jpeg' });
+      const { error: upErr } = await db.storage.from('photos').upload(safeName, compressed, { contentType: 'image/jpeg' });
+      if (upErr) throw upErr;
       const { data: urlData } = db.storage.from('photos').getPublicUrl(safeName);
       coverUrl = urlData.publicUrl;
     }
 
     const secret = Math.random().toString(36).substring(2, 10).toUpperCase();
-    const { error } = await db.from('clients').insert({ 
+    const { error: dbErr } = await db.from('clients').insert({ 
       name: name, 
       secret_code: secret,
       custom_message: message || null,
       cover_image_url: coverUrl
     });
 
-    if (error) throw error;
+    if (dbErr) throw dbErr;
 
     $('newClientName').value = ''; 
     $('newClientMessage').value = '';
@@ -310,7 +312,8 @@ $('createClientBtn').onclick = async () => {
     toast('Client Album Created!'); 
     loadClients(); 
   } catch (err) {
-    showError('Create Error: ' + err.message);
+    console.error(err);
+    showError('Failed to create: ' + err.message + ' (Check Supabase SQL permissions)');
   } finally {
     $('createClientBtn').textContent = 'Create Client Album';
     $('createClientBtn').disabled = false;
@@ -330,7 +333,7 @@ $('clientPhotoInput').addEventListener('change', async e => {
     const safeName = 'private-' + Date.now() + '-' + Math.random().toString(36).slice(2) + '.jpg';
     
     const { error: upErr } = await db.storage.from('photos').upload(safeName, compressed, { contentType: 'image/jpeg' });
-    if (upErr) { showError('Upload Error: ' + upErr.message); continue; }
+    if (upErr) { showError('Storage Error: ' + upErr.message); continue; }
 
     const { data: urlData } = db.storage.from('photos').getPublicUrl(safeName);
     const { error: dbErr } = await db.from('photos').insert({ 
@@ -339,7 +342,7 @@ $('clientPhotoInput').addEventListener('change', async e => {
       image_url: urlData.publicUrl, 
       client_id: clientId 
     });
-    if (dbErr) { showError('DB Error: ' + dbErr.message); }
+    if (dbErr) { showError('Database Error: ' + dbErr.message); }
   }
   
   e.target.value = ''; 
