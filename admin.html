@@ -11,6 +11,7 @@
     button,input,select,textarea{font:inherit} button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:650}
     .hidden{display:none!important}
     
+    /* Login */
     #loginScreen{min-height:100vh;display:grid;place-items:center;padding:20px}
     .login-card{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);padding:32px;border-radius:20px;text-align:center}
     .login-card .brand-mark{display:inline-grid;place-items:center;width:52px;height:52px;border:1px solid var(--accent);color:var(--accent);font-family:Georgia,serif;font-size:22px;margin-bottom:14px}
@@ -19,13 +20,16 @@
     .field input,.field select,.field textarea{width:100%;padding:13px;background:#101216;border:1px solid var(--line);border-radius:10px;color:var(--text);outline:none}
     .field textarea{resize:vertical;min-height:80px}
     
+    /* Layout */
     .topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,52px);position:sticky;top:0;background:#0c0d10ee;backdrop-filter:blur(10px);z-index:4}
     .wrap{max-width:1300px;margin:auto;padding:32px clamp(16px,4vw,48px)}
     
+    /* Tabs */
     .tabs{display:flex;gap:20px;margin-bottom:30px;border-bottom:1px solid var(--line)}
     .tab-btn{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--muted);padding:10px 0;font-size:15px;cursor:pointer}
     .tab-btn.active{color:var(--accent);border-color:var(--accent)}
     
+    /* Components */
     .primary{background:var(--accent);color:#17130e} .secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
     .full{width:100%} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
     .card{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px}
@@ -33,17 +37,27 @@
     .card-body{padding:13px} .card-title{font-weight:700;overflow-wrap:anywhere} .meta{font-size:12px;color:var(--muted);margin:6px 0 12px}
     
     .upload-box,.client-box{border:1px dashed #555962;border-radius:14px;background:var(--panel);padding:24px;margin-bottom:22px}
-    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#25282e;border:1px solid var(--line);padding:12px 18px;border-radius:12px;z-index:10}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#25282e;border:1px solid var(--line);padding:12px 18px;border-radius:12px;z-index:10;box-shadow:0 8px 30px #0006;font-size:14px}
+    .modal{position:fixed;inset:0;background:#000c;display:grid;place-items:center;padding:20px;z-index:8;backdrop-filter:blur(4px)}
+    .modal-close{position:absolute;top:18px;right:18px}
     
-    .client-table{width:100%;border-collapse:collapse;margin-top:15px;font-size:14px}
-    .client-table th,.client-table td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}
-    .client-table th{color:var(--muted);font-weight:normal}
+    /* Table */
+    .table-responsive{overflow-x:auto;width:100%}
+    .client-table{width:100%;border-collapse:collapse;margin-top:15px;font-size:14px;min-width:600px}
+    .client-table th,.client-table td{padding:15px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+    .client-table th{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:1px;text-transform:uppercase}
     
-    /* File input styling */
-    .file-upload-wrapper{position:relative;overflow:hidden;display:inline-block;width:100%}
+    /* Custom File Input */
+    .file-upload-wrapper{position:relative;overflow:hidden;display:block;width:100%;margin-bottom:10px}
     .file-upload-wrapper input[type=file]{position:absolute;font-size:100px;right:0;top:0;opacity:0;cursor:pointer}
-    .file-upload-btn{display:block;text-align:center;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--muted);cursor:pointer;transition:0.2s}
+    .file-upload-btn{display:block;text-align:center;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--muted);cursor:pointer;transition:0.2s;font-size:13px;font-weight:normal}
     .file-upload-btn:hover{border-color:var(--accent);color:var(--accent)}
+    .btn-delete{background:#3a2023;color:#ffb5b5;padding:8px 12px;font-size:12px;border-radius:8px;transition:0.2s}
+    .btn-delete:hover{background:#4a282c}
+
+    @media(max-width:650px){
+      .header-grid{grid-template-columns:1fr!important}
+    }
   </style>
 </head>
 <body>
@@ -71,7 +85,7 @@
       <button class="tab-btn" id="tab-clients" type="button">Client Galleries (Private)</button>
     </div>
 
-    <!-- Tab 1: Public Gallery -->
+    <!-- TAB 1: Public Gallery -->
     <div id="mainGalleryTab">
       <h1>Studio Dashboard</h1>
       <section class="upload-box">
@@ -82,18 +96,22 @@
             <option>Portrait</option><option>Family</option><option>Other</option>
           </select>
         </label>
-        <input type="file" id="photoInput" accept="image/*" multiple style="color:var(--muted)">
+        <div class="file-upload-wrapper">
+          <div class="file-upload-btn" id="publicPhotosFileName">Click to Browse Public Photos</div>
+          <input type="file" id="photoInput" accept="image/*" multiple onchange="document.getElementById('publicPhotosFileName').innerText = this.files.length > 0 ? this.files.length + ' Photos Selected' : 'Click to Browse Public Photos'">
+        </div>
       </section>
       <div class="grid" id="photoGrid"></div>
     </div>
 
-    <!-- Tab 2: Client Galleries -->
+    <!-- TAB 2: Client Galleries -->
     <div id="clientsTab" class="hidden">
       <h1>Client Management</h1>
       
+      <!-- Create Client Box -->
       <section class="client-box">
         <h3>Create New Client Album</h3>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px">
+        <div class="header-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px">
           <label class="field" style="margin:0"><span>Client Name (e.g. Deepak Vs Renu)</span>
             <input id="newClientName" type="text" placeholder="Enter names">
           </label>
@@ -110,13 +128,15 @@
         <button class="primary" id="createClientBtn" style="width:100%">Create Client Album</button>
       </section>
 
-      <!-- Upload Client Photos Section -->
+      <!-- Upload Client Photos Box -->
       <section style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:22px">
         <h3 style="margin-top:0">Upload Photos to Client Album</h3>
-        <p style="color:var(--muted);font-size:13px;margin-bottom:15px">Select a client and choose their photos.</p>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:15px">Select a client from the dropdown to upload their photos.</p>
         
         <label class="field" style="margin:0 0 15px 0"><span>Select Client</span>
-          <select id="uploadClientSelect"></select>
+          <select id="uploadClientSelect">
+            <option value="">-- Loading Clients... --</option>
+          </select>
         </label>
         
         <div class="file-upload-wrapper">
@@ -125,12 +145,19 @@
         </div>
       </section>
 
+      <!-- Client List Table with Delete Button -->
       <section style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px">
         <h3>Your Clients</h3>
-        <table class="client-table">
-          <thead><tr><th>Client Name</th><th>Private Gallery Link</th><th>Actions</th></tr></thead>
-          <tbody id="clientList"></tbody>
-        </table>
+        <div class="table-responsive">
+          <table class="client-table">
+            <thead>
+              <tr><th>Client Name</th><th>Private Gallery Link</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="clientList">
+              <tr><td colspan="3" style="color:var(--muted)">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
     </div>
   </main>
@@ -158,6 +185,7 @@ async function compressImage(file, maxWidth = 1600, quality = 0.82) {
 }
 function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); }
 
+/* --- TABS --- */
 $('tab-main').addEventListener('click', () => {
   $('tab-main').classList.add('active'); $('tab-clients').classList.remove('active');
   $('mainGalleryTab').classList.remove('hidden'); $('clientsTab').classList.add('hidden');
@@ -169,9 +197,12 @@ $('tab-clients').addEventListener('click', () => {
   loadClients();
 });
 
+/* --- TAB 1: PUBLIC PHOTOS --- */
 async function loadPublicPhotos() {
-  const { data } = await db.from('photos').select('*').is('client_id', null).order('created_at', { ascending: false });
+  const { data, error } = await db.from('photos').select('*').is('client_id', null).order('created_at', { ascending: false });
   const grid = $('photoGrid');
+  if (error) { grid.innerHTML = `<p style="color:red">Error: ${error.message}</p>`; return; }
+  
   if (!data || !data.length) { grid.innerHTML = '<p style="color:var(--muted)">No public photos yet.</p>'; return; }
   
   grid.innerHTML = data.map(p => `
@@ -181,7 +212,7 @@ async function loadPublicPhotos() {
         <div class="card-title">${p.title}</div><div class="meta">${p.category}</div>
         <div style="display:flex;gap:8px">
           <button class="secondary previewBtn" data-url="${p.image_url}" style="flex:1">View</button>
-          <button class="secondary deleteBtn" data-id="${p.id}" data-path="${p.image_url}" style="background:#3a2023;color:#ffb5b5;flex:1">Delete</button>
+          <button class="btn-delete deleteBtn" data-id="${p.id}" data-path="${p.image_url}" style="flex:1">Delete</button>
         </div>
       </div>
     </article>
@@ -199,6 +230,7 @@ async function loadPublicPhotos() {
 
 $('photoInput').addEventListener('change', async e => {
   const files = [...e.target.files]; if (!files.length) return;
+  toast('Uploading public photos...');
   for (const file of files) {
     if (!file.type.startsWith('image/')) continue;
     const compressed = await compressImage(file); const safeName = Date.now() + '-' + Math.random().toString(36).slice(2) + '.jpg';
@@ -206,18 +238,41 @@ $('photoInput').addEventListener('change', async e => {
     const { data: urlData } = db.storage.from('photos').getPublicUrl(safeName);
     await db.from('photos').insert({ title: file.name.split('.')[0], category: $('uploadCategory').value, image_url: urlData.publicUrl, client_id: null });
   }
-  e.target.value = ''; toast('Photos Uploaded!'); loadPublicPhotos();
+  e.target.value = ''; $('publicPhotosFileName').innerText = 'Click to Browse Public Photos'; toast('Photos Uploaded!'); loadPublicPhotos();
 });
 
+/* --- TAB 2: CLIENTS --- */
 async function loadClients() {
-  const { data } = await db.from('clients').select('*').order('created_at', { ascending: false });
+  // 1. Fetch clients
+  const { data, error } = await db.from('clients').select('*').order('created_at', { ascending: false });
+  
+  if (error) {
+    console.error(error);
+    $('uploadClientSelect').innerHTML = '<option value="">Error loading clients</option>';
+    $('clientList').innerHTML = `<tr><td colspan="3" style="color:red">Database Error: ${error.message}</td></tr>`;
+    return;
+  }
+
   allClients = data || [];
   
-  // Update dropdown
-  $('uploadClientSelect').innerHTML = '<option value="">-- Select Client --</option>' + allClients.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+  // 2. Populate Dropdown safely
+  const selectEl = $('uploadClientSelect');
+  const currentVal = selectEl.value;
+  selectEl.innerHTML = '<option value="">-- Select Client --</option>';
+  allClients.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c.id;
+    opt.textContent = c.name;
+    selectEl.appendChild(opt);
+  });
+  if (allClients.some(c => c.id === currentVal)) selectEl.value = currentVal;
   
+  // 3. Populate Table
   const tbody = $('clientList');
-  if (!allClients.length) { tbody.innerHTML = '<tr><td colspan="3" style="color:var(--muted)">No clients created yet.</td></tr>'; return; }
+  if (!allClients.length) { 
+    tbody.innerHTML = '<tr><td colspan="3" style="color:var(--muted)">No clients created yet. Create one above!</td></tr>'; 
+    return; 
+  }
   
   const baseUrl = window.location.origin + window.location.pathname.replace('admin.html', 'client-gallery.html');
   
@@ -225,11 +280,11 @@ async function loadClients() {
     <tr>
       <td style="font-weight:bold">${c.name}</td>
       <td>
-        <button class="secondary" onclick="navigator.clipboard.writeText('${baseUrl}?code=${c.secret_code}'); alert('Private Link Copied!')" style="font-size:12px">
+        <button class="secondary" onclick="navigator.clipboard.writeText('${baseUrl}?code=${c.secret_code}'); alert('Private Link Copied!')" style="font-size:12px;padding:8px 12px">
           Copy Link
         </button>
       </td>
-      <td><button style="color:var(--danger);background:none;padding:0" onclick="deleteClient('${c.id}')">Delete</button></td>
+      <td><button class="btn-delete" onclick="deleteClient('${c.id}')">Delete Client</button></td>
     </tr>
   `).join('');
 }
@@ -242,66 +297,99 @@ $('createClientBtn').onclick = async () => {
   if (!name) return alert('Enter client name');
   
   $('createClientBtn').textContent = 'Creating...';
+  $('createClientBtn').disabled = true;
   let coverUrl = null;
 
-  if (coverFile) {
-    const compressed = await compressImage(coverFile);
-    const safeName = 'cover-' + Date.now() + '.jpg';
-    await db.storage.from('photos').upload(safeName, compressed, { contentType: 'image/jpeg' });
-    const { data: urlData } = db.storage.from('photos').getPublicUrl(safeName);
-    coverUrl = urlData.publicUrl;
-  }
+  try {
+    if (coverFile) {
+      const compressed = await compressImage(coverFile);
+      const safeName = 'cover-' + Date.now() + '.jpg';
+      await db.storage.from('photos').upload(safeName, compressed, { contentType: 'image/jpeg' });
+      const { data: urlData } = db.storage.from('photos').getPublicUrl(safeName);
+      coverUrl = urlData.publicUrl;
+    }
 
-  const secret = Math.random().toString(36).substring(2, 10).toUpperCase();
-  await db.from('clients').insert({ 
-    name: name, 
-    secret_code: secret,
-    custom_message: message || null,
-    cover_image_url: coverUrl
-  });
-  
-  // Reset Form
-  $('newClientName').value = ''; 
-  $('newClientMessage').value = '';
-  $('newClientCover').value = '';
-  $('coverFileName').innerText = 'Choose Cover Image...';
-  $('createClientBtn').textContent = 'Create Client Album';
-  
-  toast('Client Album Created!'); 
-  loadClients(); // Refresh dropdown and table
+    const secret = Math.random().toString(36).substring(2, 10).toUpperCase();
+    const { error } = await db.from('clients').insert({ 
+      name: name, 
+      secret_code: secret,
+      custom_message: message || null,
+      cover_image_url: coverUrl
+    });
+
+    if (error) throw error;
+
+    // Reset Form
+    $('newClientName').value = ''; 
+    $('newClientMessage').value = '';
+    $('newClientCover').value = '';
+    $('coverFileName').innerText = 'Choose Cover Image...';
+    toast('Client Album Created!'); 
+    loadClients(); // Reload list & dropdown
+  } catch (err) {
+    alert('Error creating client: ' + err.message);
+  } finally {
+    $('createClientBtn').textContent = 'Create Client Album';
+    $('createClientBtn').disabled = false;
+  }
 };
 
 $('clientPhotoInput').addEventListener('change', async e => {
   const clientId = $('uploadClientSelect').value;
-  if (!clientId) { alert('Please select a client first!'); e.target.value=''; return; }
+  if (!clientId) { alert('Please select a client from the dropdown first!'); e.target.value=''; return; }
   
   const files = [...e.target.files]; if (!files.length) return;
+  toast('Uploading client photos...');
+  
   for (const file of files) {
     if (!file.type.startsWith('image/')) continue;
-    const compressed = await compressImage(file); const safeName = 'private-' + Date.now() + '-' + Math.random().toString(36).slice(2) + '.jpg';
-    await db.storage.from('photos').upload(safeName, compressed, { contentType: 'image/jpeg' });
+    const compressed = await compressImage(file); 
+    const safeName = 'private-' + Date.now() + '-' + Math.random().toString(36).slice(2) + '.jpg';
+    
+    const { error: upErr } = await db.storage.from('photos').upload(safeName, compressed, { contentType: 'image/jpeg' });
+    if (upErr) { toast('Upload error: ' + upErr.message); continue; }
+
     const { data: urlData } = db.storage.from('photos').getPublicUrl(safeName);
-    await db.from('photos').insert({ title: file.name.split('.')[0], category: 'Client Album', image_url: urlData.publicUrl, client_id: clientId });
+    const { error: dbErr } = await db.from('photos').insert({ 
+      title: file.name.split('.')[0], 
+      category: 'Client Album', 
+      image_url: urlData.publicUrl, 
+      client_id: clientId 
+    });
+    if (dbErr) { toast('DB error: ' + dbErr.message); }
   }
+  
   e.target.value = ''; 
-  document.getElementById('clientPhotosFileName').innerText = 'Click to Browse Client Photos (Multiple allowed)';
+  $('clientPhotosFileName').innerText = 'Click to Browse Client Photos (Multiple allowed)';
   toast('Private Photos Uploaded!');
 });
 
 async function deleteClient(id) {
-  if (!confirm('Delete this client and ALL their photos?')) return;
+  if (!confirm('Are you sure? This will delete the client and ALL their private photos!')) return;
   await db.from('clients').delete().eq('id', id);
-  toast('Client Deleted'); loadClients();
+  toast('Client Deleted'); 
+  loadClients();
 }
 
+/* --- AUTH --- */
 $('closePreview').onclick = () => { $('previewModal').classList.add('hidden'); $('previewImage').src = ''; };
+$('previewModal').onclick = e => { if (e.target === $('previewModal')) $('closePreview').click(); };
+
 $('loginBtn').onclick = async () => {
   const { error } = await db.auth.signInWithPassword({ email: $('emailInput').value.trim(), password: $('passwordInput').value });
   if (error) { $('loginError').textContent = error.message; return; }
   $('loginScreen').classList.add('hidden'); $('app').classList.remove('hidden'); loadPublicPhotos();
 };
+
 $('logoutBtn').onclick = async () => { await db.auth.signOut(); location.reload(); };
-db.auth.getSession().then(({data:{session}}) => { if(session){ $('loginScreen').classList.add('hidden'); $('app').classList.remove('hidden'); loadPublicPhotos(); } });
+
+db.auth.getSession().then(({data:{session}}) => { 
+  if(session){ 
+    $('loginScreen').classList.add('hidden'); 
+    $('app').classList.remove('hidden'); 
+    loadPublicPhotos(); 
+  } 
+});
 </script>
 </body>
 </html>
