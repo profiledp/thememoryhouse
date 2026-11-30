@@ -259,12 +259,18 @@ async function loadClients() {
   const selectEl = $('uploadClientSelect');
   const currentVal = selectEl.value;
   selectEl.innerHTML = '<option value="">-- Select Client --</option>';
-  allClients.forEach(c => {
-    const opt = document.createElement('option');
-    opt.value = c.id;
-    opt.textContent = c.name;
-    selectEl.appendChild(opt);
-  });
+  
+  if (allClients.length === 0) {
+    selectEl.innerHTML = '<option value="">-- No Clients Found --</option>';
+  } else {
+    allClients.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.id;
+      opt.textContent = c.name;
+      selectEl.appendChild(opt);
+    });
+  }
+  
   if (allClients.some(c => c.id === currentVal)) selectEl.value = currentVal;
   
   // 3. Populate Table
