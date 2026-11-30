@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="home-page">
+  
 <header class="site-header">
   <a class="brand" href="index.html">
     <span class="brand-mark">MH</span>
@@ -30,6 +31,7 @@
 </header>
 
 <main>
+  <!-- HERO SECTION -->
   <section class="hero" id="home">
     <div class="hero-image" aria-hidden="true"></div>
     <div class="hero-overlay" aria-hidden="true"></div>
@@ -46,6 +48,7 @@
     <a class="scroll-cue" href="#intro"><span></span>SCROLL TO DISCOVER</a>
   </section>
 
+  <!-- INTRO SECTION -->
   <section class="intro section-pad" id="intro">
     <div class="intro-label">OUR PHILOSOPHY <span>01 / 04</span></div>
     <div class="intro-copy">
@@ -55,6 +58,7 @@
     </div>
   </section>
 
+  <!-- GALLERY PREVIEW SECTION -->
   <section class="gallery-section section-pad" id="gallery-preview">
     <div class="section-heading">
       <div>
@@ -88,6 +92,7 @@
     </div>
   </section>
 
+  <!-- TESTIMONIALS SECTION -->
   <section class="testimonials">
     <p class="eyebrow">KIND WORDS</p>
     <h2 style="font-family:var(--display);font-weight:400;font-size:clamp(2rem,4vw,3.4rem);margin:0;">What our <em>clients</em> say</h2>
@@ -98,12 +103,14 @@
     </div>
   </section>
 
+  <!-- QUOTE SECTION -->
   <section class="quote-section">
     <p class="eyebrow">THE ART OF REMEMBERING</p>
     <h2>“Some moments deserve<br />to <em>last forever.</em>”</h2>
     <div class="quote-line"></div>
   </section>
 
+  <!-- CONTACT PREVIEW SECTION -->
   <section class="contact-section section-pad" id="contact-preview">
     <div class="contact-copy">
       <p class="eyebrow">LET'S CREATE SOMETHING MEANINGFUL</p>
@@ -120,6 +127,7 @@
   </section>
 </main>
 
+<!-- FOOTER -->
 <footer class="footer">
   <a class="brand brand-footer" href="index.html">
     <span class="brand-mark">MH</span>
@@ -129,14 +137,25 @@
   <small>© <span id="year"></span> The Memory House Studio. All rights reserved.</small>
 </footer>
 
+<!-- FLOATING WHATSAPP BUTTON -->
+<a class="whatsapp-float" href="https://wa.me/918290281989?text=Hello%20The%20Memory%20House%20Studio%2C%20I%20would%20like%20to%20enquire%20about%20photography." target="_blank" rel="noopener noreferrer" aria-label="Chat with The Memory House Studio on WhatsApp" title="Chat on WhatsApp">
+  <span class="whatsapp-pulse" aria-hidden="true"></span>
+  <svg class="whatsapp-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path fill="#fff" d="M16.03 3.2A12.5 12.5 0 0 0 5.3 22.28L3.7 28.4l6.28-1.64a12.48 12.48 0 0 0 6.03 1.54h.01c6.9 0 12.54-5.63 12.54-12.55A12.46 12.46 0 0 0 16.03 3.2Zm0 22.84h-.01a10.4 10.4 0 0 1-5.3-1.45l-.38-.23-3.95 1.04 1.05-3.84-.25-.4a10.38 10.38 0 0 1-1.6-5.55c0-5.75 4.68-10.43 10.44-10.43a10.36 10.36 0 0 1 7.39 3.06 10.35 10.35 0 0 1 3.05 7.37c0 5.76-4.68 10.43-10.44 10.43Zm5.73-7.8c-.31-.16-1.83-.9-2.11-1-.28-.1-.49-.16-.7.16-.21.31-.81 1-.99 1.2-.18.2-.36.23-.67.08-.31-.16-1.29-.48-2.46-1.53-.91-.8-1.52-1.79-1.7-2.1-.18-.31-.02-.47.13-.62.14-.15.31-.39.46-.59.15-.2.21-.36.31-.54.1-.18.05-.34-.03-.49-.07-.15-.71-1.71-.97-2.34-.26-.62-.52-.52-.71-.53-.9-.53-.19 0-.55.07-.84.38-.29.31-1.1 1.07-1.1 2.6s1.12 3.01 1.27 3.21c.15.2 2.21 3.39 5.36 4.75.75.32 1.33.52 1.78.66.75.24 1.43.21 1.97.12.6-.09 1.83-.75 2.09-1.48.26-.73.26-1.35.18-1.48-.07-.13-.27-.2-.56-.35Z"/>
+  </svg>
+  <span class="whatsapp-label">Chat with us</span>
+</a>
+
+<!-- SUPABASE & SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-client.js"></script>
 <script src="script.js"></script>
 
+<!-- Dynamic Home Gallery from Supabase -->
 <script>
   async function loadHomeGallery() {
     const { data } = await db.from('photos').select('*').is('client_id', null).order('created_at', { ascending: false }).limit(4);
-    if (!data || data.length === 0) return; 
+    if (!data || data.length === 0) return; // Keep fallbacks if empty
 
     const grid = document.getElementById('homeGalleryGrid');
     grid.innerHTML = data.map((p, i) => `
