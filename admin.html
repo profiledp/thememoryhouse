@@ -58,9 +58,19 @@
     .empty{border:1px dashed var(--line);border-radius:14px;padding:45px 20px;text-align:center;color:var(--muted);grid-column:1/-1}
     .hint{color:var(--muted);font-size:12px;margin-top:12px}
     .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#25282e;border:1px solid var(--line);padding:12px 18px;border-radius:12px;z-index:10;box-shadow:0 8px 30px #0006}
-    .modal{position:fixed;inset:0;background:#000d;display:grid;place-items:center;padding:20px;z-index:8}
+    
+    /* Modal styles (Preview & Delete) */
+    .modal{position:fixed;inset:0;background:#000c;display:grid;place-items:center;padding:20px;z-index:8;backdrop-filter:blur(4px)}
     .modal img{max-width:min(100%,1000px);max-height:85vh;object-fit:contain;border-radius:8px}
-    .modal button{position:absolute;top:18px;right:18px}
+    .modal-close{position:absolute;top:18px;right:18px}
+    .delete-modal{background:var(--panel);border:1px solid var(--line);padding:24px;border-radius:16px;text-align:center;max-width:320px;width:100%;box-shadow:0 10px 40px #0008}
+    .delete-modal h3{margin:0 0 10px;color:var(--danger);font-size:20px}
+    .delete-modal p{color:var(--muted);font-size:14px;margin:0 0 20px;line-height:1.5}
+    .delete-modal .actions{display:flex;gap:10px;justify-content:center}
+    .delete-modal .actions button{flex:1}
+    .btn-danger{background:#3a2023;color:#ffb5b5}
+    .btn-danger:hover{background:#4a282c}
+
     @media(max-width:650px){
       .heading{align-items:flex-start;flex-direction:column}
       .stats{grid-template-columns:1fr 1fr}
@@ -148,9 +158,22 @@
   </main>
 </section>
 
+<!-- Preview Modal -->
 <div id="previewModal" class="modal hidden">
-  <button class="secondary" id="closePreview">Close ✕</button>
+  <button class="secondary modal-close" id="closePreview">Close ✕</button>
   <img id="previewImage" alt="Photo preview">
+</div>
+
+<!-- Custom Delete Modal -->
+<div id="deleteModal" class="modal hidden">
+  <div class="delete-modal">
+    <h3>Delete Photo?</h3>
+    <p>Are you sure you want to permanently delete this photo? This action cannot be undone.</p>
+    <div class="actions">
+      <button class="secondary" id="cancelDeleteBtn">Cancel</button>
+      <button class="btn-danger" id="confirmDeleteBtn">Delete</button>
+    </div>
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -159,6 +182,7 @@
 <script>
 const $ = id => document.getElementById(id);
 let allPhotos = [];
+let photoToDelete = null; // Store the photo ID we want to delete
 
 async function compressImage(file, maxWidth = 1600, quality = 0.82) {
   try {
@@ -229,19 +253,10 @@ function render() {
     $('previewModal').classList.remove('hidden');
   });
 
-  grid.querySelectorAll('.deleteBtn').forEach(btn => btn.onclick = async () => {
-    if (!confirm('Delete this photo permanently?')) return;
-    const id = btn.dataset.id;
-    const url = btn.dataset.path;
-    const marker = '/storage/v1/object/public/photos/';
-    const storagePath = url.includes(marker) ? url.split(marker)[1] : null;
-
-    if (storagePath) await db.storage.from('photos').remove([storagePath]);
-    const { error } = await db.from('photos').delete().eq('id', id);
-    
-    if (error) { toast('Delete failed: ' + error.message); return; }
-    toast('Photo deleted');
-    loadPhotos();
+  // Updated Delete Button Logic
+  grid.querySelectorAll('.deleteBtn').forEach(btn => btn.onclick = () => {
+    photoToDelete = { id: btn.dataset.id, path: btn.dataset.path };
+    $('deleteModal').classList.remove('hidden');
   });
 }
 
@@ -288,8 +303,34 @@ $('photoInput').addEventListener('change', async e => {
 $('searchInput').oninput = render;
 $('categoryFilter').onchange = render;
 $('sortSelect').onchange = render;
+
+// Preview Modal controls
 $('closePreview').onclick = () => { $('previewModal').classList.add('hidden'); $('previewImage').src = ''; };
 $('previewModal').onclick = e => { if (e.target === $('previewModal')) $('closePreview').click(); };
+
+// Custom Delete Modal Controls
+$('cancelDeleteBtn').onclick = () => {
+  $('deleteModal').classList.add('hidden');
+  photoToDelete = null;
+};
+
+$('confirmDeleteBtn').onclick = async () => {
+  if (!photoToDelete) return;
+  $('deleteModal').classList.add('hidden');
+
+  const url = photoToDelete.path;
+  const id = photoToDelete.id;
+  const marker = '/storage/v1/object/public/photos/';
+  const storagePath = url.includes(marker) ? url.split(marker)[1] : null;
+
+  if (storagePath) await db.storage.from('photos').remove([storagePath]);
+  const { error } = await db.from('photos').delete().eq('id', id);
+  
+  if (error) { toast('Delete failed: ' + error.message); return; }
+  toast('Photo deleted');
+  photoToDelete = null;
+  loadPhotos();
+};
 
 async function checkSession() {
   const { data: { session } } = await db.auth.getSession();
