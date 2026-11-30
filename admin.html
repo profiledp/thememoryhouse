@@ -47,11 +47,15 @@
     .client-table th,.client-table td{padding:15px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
     .client-table th{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:1px;text-transform:uppercase}
     
-    /* Custom File Input */
-    .file-upload-wrapper{position:relative;overflow:hidden;display:block;width:100%;margin-bottom:10px}
-    .file-upload-wrapper input[type=file]{position:absolute;font-size:100px;right:0;top:0;opacity:0;cursor:pointer}
+    /* FIXED Custom File Input (No Double Box) */
+    .file-upload-wrapper{position:relative;display:block;width:100%;margin-bottom:10px}
+    .file-upload-wrapper input[type=file]{
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+      opacity: 0; cursor: pointer; z-index: 2; font-size: 0;
+    }
     .file-upload-btn{display:block;text-align:center;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--muted);cursor:pointer;transition:0.2s;font-size:13px;font-weight:normal}
     .file-upload-btn:hover{border-color:var(--accent);color:var(--accent)}
+    
     .btn-delete{background:#3a2023;color:#ffb5b5;padding:8px 12px;font-size:12px;border-radius:8px;transition:0.2s}
     .btn-delete:hover{background:#4a282c}
 
@@ -255,7 +259,7 @@ async function loadClients() {
 
   allClients = data || [];
   
-  // 2. Populate Dropdown safely
+  // 2. Populate Dropdown
   const selectEl = $('uploadClientSelect');
   const currentVal = selectEl.value;
   selectEl.innerHTML = '<option value="">-- Select Client --</option>';
@@ -270,7 +274,6 @@ async function loadClients() {
       selectEl.appendChild(opt);
     });
   }
-  
   if (allClients.some(c => c.id === currentVal)) selectEl.value = currentVal;
   
   // 3. Populate Table
@@ -325,13 +328,13 @@ $('createClientBtn').onclick = async () => {
 
     if (error) throw error;
 
-    // Reset Form
+    // Reset Form & Reload Dropdown
     $('newClientName').value = ''; 
     $('newClientMessage').value = '';
     $('newClientCover').value = '';
     $('coverFileName').innerText = 'Choose Cover Image...';
     toast('Client Album Created!'); 
-    loadClients(); // Reload list & dropdown
+    loadClients(); // This refreshes both the table and the dropdown
   } catch (err) {
     alert('Error creating client: ' + err.message);
   } finally {
