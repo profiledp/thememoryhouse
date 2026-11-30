@@ -26,7 +26,7 @@ img{max-width:100%;display:block}
 
 /* Hero */
 .hero{height:min(880px,100svh);min-height:680px;position:relative;display:flex;align-items:center;overflow:hidden}
-.hero-image{position:absolute;inset:0;background:#1a1512 url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=90') center center/cover no-repeat;transform:scale(1.03);animation:slowZoom 20s ease-in-out infinite alternate}
+.hero-image{position:absolute;inset:0;background:#1a1512 url('https://images.unsplash.com/photo-1583939003579-73013917114e?auto=format&fit=crop&w=2000&q=90') center center/cover no-repeat;transform:scale(1.03);animation:slowZoom 20s ease-in-out infinite alternate}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,8,8,.82) 0%,rgba(8,8,8,.24) 40%,rgba(8,8,8,.08) 75%),linear-gradient(90deg,rgba(8,8,8,.20),transparent 60%)}
 .hero-content{position:absolute;left:clamp(28px,7vw,100px);bottom:clamp(65px,9vh,110px);max-width:620px;padding:0;animation:riseIn 1s .1s both}
 .eyebrow{font-size:9px;letter-spacing:3px;color:var(--gold);margin:0 0 20px}
