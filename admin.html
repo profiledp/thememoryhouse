@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Admin | The Memory House Studio</title>
   <style>
-    :root{--bg:#0c0d10;--panel:#15171c;--panel2:#1d2026;--text:#f4f3ef;--muted:#9b9da5;--accent:#c7a77a;--line:#292c33;--danger:#ef7070}
+    :root{--bg:#0c0d10;--panel:#15171c;--panel2:#1d2026;--text:#f4f3ef;--muted:#9b9da5;--accent:#c7a77a;--line:#292c33}
     *{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
     button,input,select{font:inherit}
@@ -24,8 +24,6 @@
     .primary{background:var(--accent);color:#17130e}
     .secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
     .full{width:100%}
-    .login-note{font-size:12px!important;line-height:1.5}
-    .warn{background:#3a2023;color:#ffb5b5;border:1px solid #5a2c30;padding:10px;border-radius:8px;font-size:12px;text-align:left;margin-top:12px;line-height:1.5}
     #app{min-height:100vh}
     .topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,52px);position:sticky;top:0;background:#0c0d10ee;backdrop-filter:blur(10px);z-index:4}
     .topbrand{font-size:13px;letter-spacing:2px;font-weight:800}
@@ -78,7 +76,6 @@
 </head>
 <body>
 
-<!-- ================= LOGIN ================= -->
 <section id="loginScreen">
   <div class="login-card">
     <div class="brand-mark">MH</div>
@@ -86,19 +83,18 @@
     <h1>Admin Login</h1>
     <p>Private photo management</p>
     <label class="field">
-      <span>Admin password</span>
+      <span>Admin email</span>
+      <input id="emailInput" type="email" placeholder="you@example.com" autocomplete="username">
+    </label>
+    <label class="field">
+      <span>Password</span>
       <input id="passwordInput" type="password" placeholder="Enter admin password" autocomplete="current-password">
     </label>
     <button class="primary full" id="loginBtn">Login to Dashboard</button>
     <p id="loginError" style="color:#ff8585;min-height:1.2em;margin:10px 0 0"></p>
-    <div class="warn">
-      <strong>Demo password:</strong> <code>studio123</code><br>
-      <strong>Prototype only.</strong> A browser-only login is not secure for production. Connect Supabase Auth + Storage + Database before going live. See comments in code.
-    </div>
   </div>
 </section>
 
-<!-- ================= DASHBOARD ================= -->
 <section id="app" class="hidden">
   <header class="topbar">
     <div class="topbrand">THE MEMORY HOUSE <em>STUDIO</em></div>
@@ -120,7 +116,7 @@
 
     <section class="upload-box">
       <h3>Upload new photographs</h3>
-      <p>Select one or multiple photos. Images are auto-compressed and stored in this browser only.</p>
+      <p>Images are compressed and uploaded to your cloud gallery.</p>
       <label class="field" style="max-width:320px;margin:12px auto">
         <span>Upload category</span>
         <select id="uploadCategory">
@@ -135,7 +131,7 @@
         </select>
       </label>
       <input type="file" id="photoInput" accept="image/*" multiple>
-      <div class="hint">Tip: JPG, PNG, WebP supported. Large images are downscaled to 1600px wide for storage.</div>
+      <div class="hint">JPG, PNG, WebP. Resized to 1600px before upload.</div>
     </section>
 
     <div class="toolbar">
@@ -149,7 +145,6 @@
     </div>
 
     <div class="grid" id="photoGrid"></div>
-    <p class="hint">Local storage note: these photos are saved only in this browser. They are not yet synced to your public gallery or other devices. To go live, connect a backend (Supabase is recommended).</p>
   </main>
 </section>
 
@@ -158,63 +153,13 @@
   <img id="previewImage" alt="Photo preview">
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
+
 <script>
-/* =====================================================================
-   ADMIN DASHBOARD — FRONTEND PROTOTYPE
-   ---------------------------------------------------------------------
-   SECURITY WARNING:
-   This demo uses a hardcoded password and browser-only storage.
-   It is NOT secure for production.
-
-   TO GO LIVE, replace the sections marked with "SUPABASE HOOK" below:
-     1. supabase.auth.signInWithPassword({ email, password })
-     2. supabase.storage.from('photos').upload(...)
-     3. supabase.from('photos').insert({ title, category, url })
-   See https://supabase.com/docs — free tier is enough for a studio.
-
-   Keep the rest of the UI as-is; only the data layer needs swapping.
-   ===================================================================== */
-
-const DEMO_PASSWORD = 'studio123';
-const DB_NAME = 'MemoryHouseStudioPhotoDB';
-const STORE = 'photos';
-let db;
 const $ = id => document.getElementById(id);
+let allPhotos = [];
 
-function openDB() {
-  return new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, 1);
-    req.onupgradeneeded = () => req.result.createObjectStore(STORE, { keyPath: 'id', autoIncrement: true });
-    req.onsuccess = () => { db = req.result; resolve(db); };
-    req.onerror = () => reject(req.error);
-  });
-}
-function dbRequest(method, data) {
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE, 'readwrite');
-    const store = tx.objectStore(STORE);
-    let req = method === 'getAll' ? store.getAll()
-            : method === 'add'    ? store.add(data)
-            : store.delete(data);
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
-  });
-}
-function escapeHTML(s) {
-  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-}
-function toast(msg) {
-  const t = document.createElement('div');
-  t.className = 'toast';
-  t.textContent = msg;
-  document.body.appendChild(t);
-  setTimeout(() => t.remove(), 2600);
-}
-function categories(photos) {
-  return [...new Set(photos.map(p => p.category).filter(Boolean))].sort();
-}
-
-/* ---------- Image compression (keeps IndexedDB from filling up) ---------- */
 async function compressImage(file, maxWidth = 1600, quality = 0.82) {
   try {
     const bitmap = await createImageBitmap(file);
@@ -224,150 +169,154 @@ async function compressImage(file, maxWidth = 1600, quality = 0.82) {
     canvas.height = Math.round(bitmap.height * scale);
     canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
     return await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
-  } catch (err) {
-    console.warn('Compression failed, using original file', err);
-    return file;
-  }
+  } catch (err) { return file; }
 }
 
-/* ---------- Render ---------- */
-async function render() {
-  const raw = await dbRequest('getAll');
-  const all = raw.map(p => ({ ...p, url: p.blob ? URL.createObjectURL(p.blob) : '' }));
+function toast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2600);
+}
 
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+function render() {
   const catSel = $('categoryFilter');
   const current = catSel.value;
-  catSel.innerHTML = '<option value="all">All categories</option>' +
-    categories(all).map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
-  if (categories(all).includes(current)) catSel.value = current;
+  const cats = [...new Set(allPhotos.map(p => p.category).filter(Boolean))].sort();
+  catSel.innerHTML = '<option value="all">All categories</option>' + cats.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
+  if (cats.includes(current)) catSel.value = current;
 
-  $('totalCount').textContent = all.length;
-  $('categoryCount').textContent = categories(all).length;
+  $('totalCount').textContent = allPhotos.length;
+  $('categoryCount').textContent = cats.length;
 
   const q = $('searchInput').value.toLowerCase();
-  let list = all.filter(p =>
-    (p.title || '').toLowerCase().includes(q) &&
-    (catSel.value === 'all' || p.category === catSel.value)
-  );
+  let list = allPhotos.filter(p => (p.title || '').toLowerCase().includes(q) && (catSel.value === 'all' || p.category === catSel.value));
 
   const sort = $('sortSelect').value;
-  if (sort === 'oldest') list.sort((a, b) => a.created - b.created);
+  if (sort === 'oldest') list.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
   else if (sort === 'title') list.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
-  else list.sort((a, b) => b.created - a.created);
+  else list.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
 
   $('visibleCount').textContent = list.length;
-
   const grid = $('photoGrid');
+
   if (!list.length) {
-    grid.innerHTML = '<div class="empty">No photos found yet.<br>Upload your first photo above to start building the gallery.</div>';
+    grid.innerHTML = '<div class="empty">No photos yet.<br>Upload your first photo above.</div>';
     return;
   }
+
   grid.innerHTML = list.map(p => `
     <article class="card">
-      <div class="thumb"><img src="${p.url}" alt="${escapeHTML(p.title)}" loading="lazy"></div>
+      <div class="thumb"><img src="${p.image_url}" alt="${escapeHTML(p.title)}" loading="lazy"></div>
       <div class="card-body">
         <div class="card-title">${escapeHTML(p.title)}</div>
-        <div class="meta">${escapeHTML(p.category)} · ${new Date(p.created).toLocaleDateString()}</div>
+        <div class="meta">${escapeHTML(p.category)} · ${new Date(p.created_at).toLocaleDateString()}</div>
         <div class="card-actions">
-          <button class="secondary previewBtn" data-id="${p.id}">Preview</button>
-          <button class="delete deleteBtn" data-id="${p.id}">Delete</button>
+          <button class="secondary previewBtn" data-url="${p.image_url}">Preview</button>
+          <button class="delete deleteBtn" data-id="${p.id}" data-path="${p.image_url}">Delete</button>
         </div>
       </div>
     </article>
   `).join('');
 
   grid.querySelectorAll('.previewBtn').forEach(btn => btn.onclick = () => {
-    const p = all.find(x => x.id == btn.dataset.id);
-    if (p) { $('previewImage').src = p.url; $('previewModal').classList.remove('hidden'); }
+    $('previewImage').src = btn.dataset.url;
+    $('previewModal').classList.remove('hidden');
   });
+
   grid.querySelectorAll('.deleteBtn').forEach(btn => btn.onclick = async () => {
-    if (!confirm('Delete this photo permanently from this browser?')) return;
-    const p = all.find(x => x.id == btn.dataset.id);
-    if (p) {
-      await dbRequest('delete', p.id);
-      URL.revokeObjectURL(p.url);
-      render();
-      toast('Photo deleted');
-    }
+    if (!confirm('Delete this photo permanently?')) return;
+    const id = btn.dataset.id;
+    const url = btn.dataset.path;
+    const marker = '/storage/v1/object/public/photos/';
+    const storagePath = url.includes(marker) ? url.split(marker)[1] : null;
+
+    if (storagePath) await db.storage.from('photos').remove([storagePath]);
+    const { error } = await db.from('photos').delete().eq('id', id);
+    
+    if (error) { toast('Delete failed: ' + error.message); return; }
+    toast('Photo deleted');
+    loadPhotos();
   });
 }
 
-/* ---------- Upload ---------- */
+async function loadPhotos() {
+  const { data, error } = await db.from('photos').select('*').order('created_at', { ascending: false });
+  if (error) { toast('Load failed: ' + error.message); return; }
+  allPhotos = data || [];
+  render();
+}
+
 $('photoInput').addEventListener('change', async e => {
   const files = [...e.target.files];
   if (!files.length) return;
+  const category = $('uploadCategory').value;
   let added = 0;
+
   for (const file of files) {
     if (!file.type.startsWith('image/')) continue;
     const compressed = await compressImage(file);
-    const title = file.name.replace(/\.[^.]+$/, '');
-    await dbRequest('add', {
-      title,
-      category: $('uploadCategory').value,
-      blob: compressed,
-      created: Date.now(),
-      mime: 'image/jpeg'
+    const safeName = Date.now() + '-' + Math.random().toString(36).slice(2) + '.jpg';
+
+    const { error: upErr } = await db.storage.from('photos').upload(safeName, compressed, { contentType: 'image/jpeg' });
+    if (upErr) { toast('Upload failed: ' + upErr.message); continue; }
+
+    const { data: urlData } = db.storage.from('photos').getPublicUrl(safeName);
+    const { error: dbErr } = await db.from('photos').insert({
+      title: file.name.replace(/\.[^.]+$/, ''),
+      category: category,
+      image_url: urlData.publicUrl
     });
+
+    if (dbErr) {
+      toast('DB insert failed: ' + dbErr.message);
+      await db.storage.from('photos').remove([safeName]);
+      continue;
+    }
     added++;
   }
   e.target.value = '';
-  render();
-  toast(`${added} photo(s) added`);
+  toast(`${added} photo(s) uploaded`);
+  loadPhotos();
 });
 
-/* ---------- Filters ---------- */
 $('searchInput').oninput = render;
 $('categoryFilter').onchange = render;
 $('sortSelect').onchange = render;
+$('closePreview').onclick = () => { $('previewModal').classList.add('hidden'); $('previewImage').src = ''; };
+$('previewModal').onclick = e => { if (e.target === $('previewModal')) $('closePreview').click(); };
 
-/* ---------- Preview modal ---------- */
-$('closePreview').onclick = () => {
-  $('previewModal').classList.add('hidden');
-  $('previewImage').src = '';
-};
-$('previewModal').onclick = e => {
-  if (e.target === $('previewModal')) $('closePreview').click();
-};
-
-/* ---------- Auth (demo) ---------- */
-const dbReady = openDB().catch(err => {
-  console.error(err);
-  $('loginError').textContent = 'Storage error: ' + (err.message || 'IndexedDB unavailable');
-  return null;
-});
+async function checkSession() {
+  const { data: { session } } = await db.auth.getSession();
+  if (session) {
+    $('loginScreen').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    loadPhotos();
+  } else {
+    $('loginScreen').classList.remove('hidden');
+    $('app').classList.add('hidden');
+  }
+}
 
 $('loginBtn').onclick = async () => {
-  // SUPABASE HOOK: replace this password check with:
-  //   const { error } = await supabase.auth.signInWithPassword({
-  //     email: $('emailInput').value, password: $('passwordInput').value
-  //   });
-  if ($('passwordInput').value !== DEMO_PASSWORD) {
-    $('loginError').textContent = 'Incorrect password. Please try again.';
-    return;
-  }
+  const email = $('emailInput').value.trim();
+  const password = $('passwordInput').value;
+  if (!email || !password) { $('loginError').textContent = 'Email and password required.'; return; }
   $('loginError').textContent = '';
-  const ready = await dbReady;
-  if (!ready) {
-    $('loginError').textContent = 'Database could not open. Use Chrome/Firefox on HTTPS or localhost.';
-    return;
-  }
-  $('loginScreen').classList.add('hidden');
-  $('app').classList.remove('hidden');
-  try { await render(); }
-  catch (err) {
-    console.error(err);
-    $('loginError').textContent = 'Dashboard failed to load: ' + (err.message || err);
-    $('app').classList.add('hidden');
-    $('loginScreen').classList.remove('hidden');
-  }
-};
-$('passwordInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('loginBtn').click(); });
-
-$('logoutBtn').onclick = () => {
-  $('app').classList.add('hidden');
-  $('loginScreen').classList.remove('hidden');
+  const { error } = await db.auth.signInWithPassword({ email, password });
+  if (error) { $('loginError').textContent = error.message; return; }
   $('passwordInput').value = '';
+  checkSession();
 };
+
+$('passwordInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('loginBtn').click(); });
+$('logoutBtn').onclick = async () => { await db.auth.signOut(); checkSession(); };
+checkSession();
 </script>
 </body>
 </html>
