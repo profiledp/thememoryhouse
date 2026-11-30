@@ -1,147 +1,169 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="The Memory House Studio — cinematic wedding, portrait, podcast and family photography in Udaipur, Rajasthan." />
-  <title>The Memory House Studio | Luxury Wedding Photography</title>
-  <meta name="theme-color" content="#0a0a0a">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text x='50' y='66' font-family='Georgia' font-size='48' fill='%23c6a675' text-anchor='middle'>MH</text></svg>">
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,500&display=swap" rel="stylesheet" />
-  
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
+/* ==========================================================================
+   THE MEMORY HOUSE STUDIO - LUXURY EDITORIAL DESIGN
+   ========================================================================== */
 
-<!-- NAVIGATION -->
-<nav class="nav-bar" id="navbar">
-  <a href="index.html" class="nav-logo">MH</a>
-  <div class="nav-links">
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="gallery.html">Gallery</a>
-    <a href="contact.html">Contact</a>
-    <a href="admin.html" class="btn-admin">Admin</a>
-  </div>
-</nav>
+:root {
+  --bg: #0a0a0a;
+  --surface: #121212;
+  --text: #f4f0ea;
+  --gold: #c6a675;
+  --muted: #9e9890;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+}
 
-<!-- SPLIT HERO -->
-<section class="hero">
-  <div class="hero-text">
-    <p class="eyebrow">Udaipur · Rajasthan</p>
-    <h1>Timeless stories,<br><em>beautifully</em> told.</h1>
-    <p>We are a boutique photography studio specializing in cinematic Indian weddings, luxury portraits, and editorial storytelling.</p>
-    <a href="gallery.html" class="btn-primary">View Portfolio</a>
-  </div>
-  <div class="hero-image"></div>
-</section>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { 
+  background: var(--bg); 
+  color: var(--text); 
+  font-family: var(--font-body); 
+  overflow-x: hidden; 
+  line-height: 1.6; 
+}
 
-<!-- MARQUEE -->
-<div class="marquee">
-  <div class="marquee-content">
-    <span>Weddings</span><span>Videography</span><span>Portraits</span><span>Podcast</span><span>Studio Rental</span><span>Kids & Family</span>
-    <span>Weddings</span><span>Videography</span><span>Portraits</span><span>Podcast</span><span>Studio Rental</span><span>Kids & Family</span>
-  </div>
-</div>
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
 
-<!-- MASONRY GALLERY PREVIEW -->
-<section class="gallery-section">
-  <div class="section-header">
-    <p>Selected Works</p>
-    <h2>Frames of Forever</h2>
-  </div>
-  
-  <!-- YE GRID SUPABASE SE UPDATE HOGA. DEFAULT IMAGES YAHAN HAIN -->
-  <div class="masonry-grid" id="homeGalleryGrid">
-    <div class="masonry-item tall">
-      <img src="https://images.unsplash.com/photo-1583939003579-73013917114e?auto=format&fit=crop&w=800&q=80" alt="Wedding">
-      <div class="item-overlay"><small>WEDDING</small><h3>The Royal Affair</h3></div>
-    </div>
-    <div class="masonry-item wide">
-      <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="Couple">
-      <div class="item-overlay"><small>COUPLE</small><h3>A Moment in Time</h3></div>
-    </div>
-    <div class="masonry-item">
-      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Portrait">
-      <div class="item-overlay"><small>PORTRAIT</small><h3>Elegance</h3></div>
-    </div>
-    <div class="masonry-item">
-      <img src="https://images.unsplash.com/photo-1605371924599-2d0365da1ae0?auto=format&fit=crop&w=800&q=80" alt="Details">
-      <div class="item-overlay"><small>DETAILS</small><h3>Golden Hour</h3></div>
-    </div>
-    <div class="masonry-item wide">
-      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Wedding">
-      <div class="item-overlay"><small>WEDDING</small><h3>Celebration</h3></div>
-    </div>
-  </div>
-</section>
+/* --- NAVIGATION --- */
+.nav-bar {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 30px 5vw; transition: 0.3s;
+}
+.nav-bar.scrolled { 
+  background: rgba(10,10,10,0.95); 
+  padding: 15px 5vw; 
+  backdrop-filter: blur(10px); 
+  border-bottom: 1px solid rgba(255,255,255,0.05); 
+}
+.nav-logo { font-family: var(--font-display); font-size: 24px; letter-spacing: 2px; color: var(--gold); }
+.nav-links { display: flex; gap: 40px; align-items: center; }
+.nav-links a { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; transition: 0.3s; }
+.nav-links a:hover { color: var(--gold); }
+.btn-admin { border: 1px solid var(--gold); padding: 8px 16px; border-radius: 4px; color: var(--gold); }
+.btn-admin:hover { background: var(--gold); color: #000; }
 
-<!-- SERVICES LIST -->
-<section class="services">
-  <p class="eyebrow" style="color:var(--gold); font-size:11px; letter-spacing:4px; text-transform:uppercase;">What we do</p>
-  <h2 style="font-family:var(--font-display); font-size:38px; font-weight:400; margin-top:15px;">Our Expertise</h2>
-  
-  <div class="services-grid">
-    <div class="service-card"><h3>Photography</h3><p>Cinematic and candid photography that captures raw emotions.</p></div>
-    <div class="service-card"><h3>Videography</h3><p>Filmic storytelling with high-end audio and visuals.</p></div>
-    <div class="service-card"><h3>Podcast Studio</h3><p>Professional multi-cam podcast recording space.</p></div>
-    <div class="service-card"><h3>Studio Rental</h3><p>Fully equipped studio space for your creative shoots.</p></div>
-  </div>
-</section>
+/* --- HERO SECTION --- */
+.hero {
+  display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh;
+}
+.hero-text {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 10vw 5vw; position: relative; z-index: 2;
+}
+.hero-text .eyebrow { font-size: 11px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; margin-bottom: 20px; }
+.hero-text h1 { font-family: var(--font-display); font-size: clamp(3rem, 6vw, 5.5rem); line-height: 1.1; font-weight: 400; margin-bottom: 30px; }
+.hero-text h1 em { color: var(--gold); font-weight: 400; }
+.hero-text p { font-size: 16px; color: var(--muted); max-width: 400px; margin-bottom: 40px; }
+.btn-primary {
+  display: inline-block; background: var(--gold); color: #000;
+  padding: 16px 32px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  font-weight: 500; border-radius: 2px; width: fit-content; transition: 0.3s; border: none; cursor: pointer;
+}
+.btn-primary:hover { background: #dfc296; transform: translateY(-2px); }
 
-<!-- FOOTER -->
-<footer>
-  <h2>Let's Create Magic</h2>
-  <p>Available for weddings worldwide and studio sessions in Udaipur.</p>
-  <div class="footer-socials">
-    <a href="https://wa.me/918290281989" target="_blank">WhatsApp</a>
-    <a href="https://www.instagram.com/memoryhouse_studio/" target="_blank">Instagram</a>
-    <a href="contact.html">Book Now</a>
-  </div>
-  <p style="margin-top:40px; font-size:11px;">© <span id="year"></span> The Memory House Studio. Crafted with passion.</p>
-</footer>
+.hero-image {
+  background: url('https://images.unsplash.com/photo-1583939003579-73013917114e?auto=format&fit=crop&w=1500&q=90') center/cover no-repeat;
+  position: relative;
+}
+.hero-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, var(--bg), transparent 20%); }
 
-<!-- FLOATING WHATSAPP -->
-<a href="https://wa.me/918290281989?text=Hello%20The%20Memory%20House%20Studio%2C%20I%20would%20like%20to%20enquire%20about%20photography." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-  <svg class="whatsapp-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-    <path d="M16.03 3.2A12.5 12.5 0 0 0 5.3 22.28L3.7 28.4l6.28-1.64a12.48 12.48 0 0 0 6.03 1.54h.01c6.9 0 12.54-5.63 12.54-12.55A12.46 12.46 0 0 0 16.03 3.2Zm0 22.84h-.01a10.4 10.4 0 0 1-5.3-1.45l-.38-.23-3.95 1.04 1.05-3.84-.25-.4a10.38 10.38 0 0 1-1.6-5.55c0-5.75 4.68-10.43 10.44-10.43a10.36 10.36 0 0 1 7.39 3.06 10.35 10.35 0 0 1 3.05 7.37c0 5.76-4.68 10.43-10.44 10.43Zm5.73-7.8c-.31-.16-1.83-.9-2.11-1-.28-.1-.49-.16-.7.16-.21.31-.81 1-.99 1.2-.18.2-.36.23-.67.08-.31-.16-1.29-.48-2.46-1.53-.91-.8-1.52-1.79-1.7-2.1-.18-.31-.02-.47.13-.62.14-.15.31-.39.46-.59.15-.2.21-.36.31-.54.1-.18.05-.34-.03-.49-.07-.15-.71-1.71-.97-2.34-.26-.62-.52-.52-.71-.53-.9-.53-.19 0-.55.07-.84.38-.29.31-1.1 1.07-1.1 2.6s1.12 3.01 1.27 3.21c.15.2 2.21 3.39 5.36 4.75.75.32 1.33.52 1.78.66.75.24 1.43.21 1.97.12.6-.09 1.83-.75 2.09-1.48.26-.73.26-1.35.18-1.48-.07-.13-.27-.2-.56-.35Z"/>
-  </svg>
-</a>
+/* --- MARQUEE ANIMATION --- */
+.marquee {
+  width: 100%; overflow: hidden; background: var(--surface);
+  padding: 20px 0; border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05);
+  white-space: nowrap; display: flex; align-items: center;
+}
+.marquee-content {
+  display: flex; gap: 50px; animation: scroll 25s linear infinite;
+  font-family: var(--font-display); font-size: 20px; color: var(--muted); font-style: italic;
+}
+.marquee-content span { display: flex; align-items: center; gap: 50px; }
+.marquee-content span::after { content: '✦'; color: var(--gold); font-size: 14px; font-style: normal; }
+@keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-<!-- SUPABASE & SCRIPTS -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-client.js"></script>
-<script>
-  // Navbar Scroll Effect
-  window.addEventListener('scroll', () => {
-    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
-  });
+/* --- MASONRY GALLERY --- */
+.gallery-section { padding: 100px 5vw; }
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-header p { font-size: 11px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; margin-bottom: 15px; }
+.section-header h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 400; }
 
-  // Set Year
-  document.getElementById('year').textContent = new Date().getFullYear();
+.masonry-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 350px; gap: 15px;
+}
+.masonry-item {
+  position: relative; overflow: hidden; border-radius: 4px; cursor: pointer;
+}
+.masonry-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
+.masonry-item:hover img { transform: scale(1.05); }
+.masonry-item.tall { grid-row: span 2; }
+.masonry-item.wide { grid-column: span 2; }
+.item-overlay {
+  position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent 60%);
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 30px;
+  opacity: 0; transition: 0.4s;
+}
+.masonry-item:hover .item-overlay { opacity: 1; }
+.item-overlay small { color: var(--gold); font-size: 10px; letter-spacing: 2px; margin-bottom: 5px; }
+.item-overlay h3 { font-family: var(--font-display); font-size: 22px; font-weight: 400; }
 
-  // Load Dynamic Gallery from Supabase
-  async function loadHomeGallery() {
-    const { data } = await db.from('photos').select('*').is('client_id', null).order('created_at', { ascending: false }).limit(5);
-    if (!data || data.length === 0) return; 
+/* --- SERVICES SECTION --- */
+.services { padding: 100px 5vw; background: var(--surface); text-align: center; }
+.services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 60px; text-align: left; }
+.service-card { border-top: 1px solid var(--gold); padding-top: 20px; }
+.service-card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 400; margin-bottom: 10px; }
+.service-card p { font-size: 13px; color: var(--muted); }
 
-    const grid = document.getElementById('homeGalleryGrid');
-    const classes = ['tall', 'wide', '', '', 'wide'];
-    
-    grid.innerHTML = data.map((p, i) => `
-      <div class="masonry-item ${classes[i] || ''}">
-        <img src="${p.image_url}" alt="${p.title}" loading="lazy">
-        <div class="item-overlay">
-          <small>${p.category.toUpperCase()}</small>
-          <h3>${p.title}</h3>
-        </div>
-      </div>
-    `).join('');
-  }
-  loadHomeGallery();
-</script>
-</body>
-</html>
+/* --- FAQ SECTION --- */
+.faq-container { display: flex; flex-direction: column; gap: 15px; max-width: 800px; margin: 0 auto; }
+.faq-item { background: var(--surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 0 20px; transition: 0.3s; }
+.faq-item[open] { border-color: var(--gold); background: #151515; }
+.faq-item summary { font-family: var(--font-display); font-size: 20px; padding: 20px 0; cursor: pointer; list-style: none; position: relative; color: var(--text); }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: '+'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--gold); font-size: 24px; font-family: var(--font-body); transition: 0.3s; }
+.faq-item[open] summary::after { content: '-'; transform: translateY(-50%) rotate(180deg); }
+.faq-item p { color: var(--muted); font-size: 15px; line-height: 1.8; padding-bottom: 20px; }
+
+/* --- FOOTER --- */
+footer { padding: 60px 5vw; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); }
+footer h2 { font-family: var(--font-display); font-size: 30px; color: var(--gold); margin-bottom: 15px; }
+footer p { color: var(--muted); font-size: 13px; }
+.footer-socials { margin-top: 20px; display: flex; justify-content: center; gap: 20px; }
+.footer-socials a { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--text); border-bottom: 1px solid var(--gold); padding-bottom: 3px; }
+
+/* --- FLOATING WHATSAPP --- */
+.whatsapp-float {
+  position: fixed; right: 25px; bottom: 25px; width: 60px; height: 60px;
+  background: #25D366; color: white; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 999;
+  transition: transform 0.3s;
+}
+.whatsapp-float:hover { transform: scale(1.1); }
+.whatsapp-icon { width: 32px; height: 32px; fill: white; }
+
+/* --- BOOKING FORM --- */
+.form-input { width: 100%; padding: 12px; background: var(--bg); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 4px; font-family: var(--font-body); }
+.form-input:focus { outline: none; border-color: var(--gold); }
+.form-label { font-size: 12px; color: var(--muted); margin-bottom: 5px; display: block; }
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-image { height: 50vh; order: -1; }
+  .hero-image::after { background: linear-gradient(to top, var(--bg), transparent 20%); }
+  .masonry-grid { grid-template-columns: 1fr 1fr; }
+  .masonry-item.wide { grid-column: span 1; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+  .contact-grid { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 600px) {
+  .masonry-grid { grid-template-columns: 1fr; }
+  .masonry-item.tall { grid-row: span 1; }
+  .services-grid { grid-template-columns: 1fr; }
+  .hero-text h1 { font-size: 2.8rem; }
+}
