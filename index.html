@@ -3,174 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="The Memory House Studio — Royal Indian wedding photography, portraits, and cinematic films in Udaipur." />
   <title>The Memory House Studio | Royal Indian Photography</title>
-  <meta name="theme-color" content="#0b1320">
-  
-  <!-- Favicon (MH Monogram) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230b1320'/><circle cx='50' cy='50' r='40' fill='none' stroke='%23d4af37' stroke-width='2'/><text x='50' y='66' font-family='Georgia' font-size='38' fill='%23d4af37' text-anchor='middle'>MH</text></svg>">
-  
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2308101a'/><circle cx='50' cy='50' r='40' fill='none' stroke='%23d4af37' stroke-width='2'/><text x='50' y='66' font-family='Georgia' font-size='38' fill='%23d4af37' text-anchor='middle'>MH</text></svg>">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
-  
-  <style>
-    /* --- ROYAL COLOR PALETTE --- */
-    :root {
-      --royal-bg: #08101a;        /* Deep Midnight Blue */
-      --royal-surface: #0e1826;   /* Lighter Blue */
-      --royal-text: #f9f9f9;      /* Soft White */
-      --gold: #d4af37;            /* Metallic Gold */
-      --gold-light: #f3e5ab;      /* Champagne Gold */
-      --muted: #8a99a8;           /* Muted Blue-Grey */
-      --font-heading: 'Cinzel', serif;
-      --font-display: 'Playfair Display', serif;
-      --font-body: 'DM Sans', sans-serif;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { 
-      background: var(--royal-bg); 
-      color: var(--royal-text); 
-      font-family: var(--font-body); 
-      overflow-x: hidden; 
-      line-height: 1.6; 
-      /* Subtle Royal Pattern Background */
-      background-image: 
-        radial-gradient(circle at 15% 50%, rgba(212, 175, 55, 0.05), transparent 25%),
-        radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.05), transparent 25%);
-    }
-
-    a { text-decoration: none; color: inherit; }
-    img { max-width: 100%; display: block; }
-
-    /* --- NAVIGATION --- */
-    .nav-bar {
-      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 25px 5vw; transition: 0.3s; border-bottom: 1px solid transparent;
-    }
-    .nav-bar.scrolled { 
-      background: rgba(8, 16, 26, 0.95); 
-      padding: 15px 5vw; 
-      backdrop-filter: blur(10px); 
-      border-bottom: 1px solid rgba(212, 175, 55, 0.2); 
-    }
-    .nav-logo { 
-      font-family: var(--font-heading); font-size: 26px; letter-spacing: 3px; color: var(--gold); 
-      display: flex; align-items: center; gap: 10px;
-    }
-    .nav-logo span { border: 1px solid var(--gold); padding: 4px 8px; font-size: 18px; }
-    .nav-links { display: flex; gap: 35px; align-items: center; }
-    .nav-links a { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; transition: 0.3s; color: var(--royal-text); }
-    .nav-links a:hover { color: var(--gold); }
-    .btn-admin { border: 1px solid var(--gold); padding: 8px 16px; color: var(--gold); }
-    .btn-admin:hover { background: var(--gold); color: var(--royal-bg); }
-
-    /* --- ROYAL HERO --- */
-    .hero {
-      position: relative; height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
-      background: url('https://images.unsplash.com/photo-1583939003579-73013917114e?auto=format&fit=crop&w=2000&q=90') center/cover no-repeat;
-    }
-    .hero-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to bottom, rgba(8,16,26,0.7), rgba(8,16,26,0.9));
-    }
-    .hero-content {
-      position: relative; z-index: 2; max-width: 900px; padding: 20px;
-    }
-    .hero-content .eyebrow { font-family: var(--font-heading); font-size: 14px; letter-spacing: 6px; color: var(--gold); text-transform: uppercase; margin-bottom: 25px; display: block; }
-    .hero-content h1 { font-family: var(--font-display); font-size: clamp(3rem, 6vw, 6rem); line-height: 1.1; font-weight: 400; margin-bottom: 30px; color: var(--gold-light); }
-    .hero-content h1 em { color: var(--gold); font-weight: 400; }
-    .hero-content p { font-size: 16px; color: var(--muted); max-width: 600px; margin: 0 auto 40px; }
-    .btn-primary {
-      display: inline-block; background: var(--gold); color: var(--royal-bg);
-      padding: 16px 40px; font-family: var(--font-heading); font-size: 14px; letter-spacing: 2px; text-transform: uppercase;
-      font-weight: 600; border: 1px solid var(--gold); transition: 0.3s; cursor: pointer;
-    }
-    .btn-primary:hover { background: transparent; color: var(--gold); }
-    
-    /* Royal Decorative Line */
-    .royal-divider { width: 80px; height: 2px; background: var(--gold); margin: 0 auto 25px; position: relative; }
-    .royal-divider::before, .royal-divider::after { content: '♦'; position: absolute; top: -8px; color: var(--gold); font-size: 14px; }
-    .royal-divider::before { left: -15px; }
-    .royal-divider::after { right: -15px; }
-
-    /* --- SERVICES (Royal Style) --- */
-    .services { padding: 100px 5vw; background: var(--royal-surface); text-align: center; position: relative; }
-    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 60px; text-align: center; }
-    .service-card { 
-      border: 1px solid rgba(212, 175, 55, 0.3); padding: 40px 20px; transition: 0.3s; background: rgba(8,16,26,0.5);
-    }
-    .service-card:hover { border-color: var(--gold); transform: translateY(-5px); }
-    .service-card h3 { font-family: var(--font-heading); font-size: 18px; font-weight: 600; margin-bottom: 15px; color: var(--gold); letter-spacing: 1px; }
-    .service-card p { font-size: 13px; color: var(--muted); line-height: 1.8; }
-
-    /* --- MASONRY GALLERY --- */
-    .gallery-section { padding: 100px 5vw; }
-    .section-header { text-align: center; margin-bottom: 60px; }
-    .section-header p { font-family: var(--font-heading); font-size: 12px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; margin-bottom: 15px; }
-    .section-header h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 400; color: var(--gold-light); }
-
-    .masonry-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      grid-auto-rows: 350px; gap: 20px;
-    }
-    .masonry-item {
-      position: relative; overflow: hidden; cursor: pointer; border: 1px solid rgba(212, 175, 55, 0.2);
-    }
-    .masonry-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s; }
-    .masonry-item:hover img { transform: scale(1.08); }
-    .masonry-item.tall { grid-row: span 2; }
-    .masonry-item.wide { grid-column: span 2; }
-    .item-overlay {
-      position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,16,26,0.95), transparent 60%);
-      display: flex; flex-direction: column; justify-content: flex-end; padding: 30px;
-      opacity: 0; transition: 0.4s;
-    }
-    .masonry-item:hover .item-overlay { opacity: 1; }
-    .item-overlay small { color: var(--gold); font-family: var(--font-heading); font-size: 11px; letter-spacing: 2px; margin-bottom: 5px; }
-    .item-overlay h3 { font-family: var(--font-display); font-size: 24px; font-weight: 400; color: var(--royal-text); }
-
-    /* --- FOOTER --- */
-    footer { padding: 60px 5vw; text-align: center; border-top: 1px solid rgba(212, 175, 55, 0.2); background: var(--royal-bg); }
-    footer h2 { font-family: var(--font-display); font-size: 32px; color: var(--gold); margin-bottom: 15px; }
-    footer p { color: var(--muted); font-size: 13px; }
-    .footer-socials { margin-top: 25px; display: flex; justify-content: center; gap: 30px; }
-    .footer-socials a { font-family: var(--font-heading); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); transition: 0.3s; }
-    .footer-socials a:hover { color: var(--gold-light); }
-
-    /* --- FLOATING WHATSAPP (Custom Royal Gold & Blue Logo) --- */
-    .whatsapp-float {
-      position: fixed; right: 25px; bottom: 25px; width: 60px; height: 60px;
-      background: var(--royal-surface); border: 2px solid var(--gold); border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.8); z-index: 999;
-      transition: all 0.3s;
-    }
-    .whatsapp-float:hover { transform: scale(1.1); background: var(--gold); }
-    .whatsapp-icon { width: 32px; height: 32px; fill: var(--gold); transition: 0.3s; }
-    .whatsapp-float:hover .whatsapp-icon { fill: var(--royal-bg); }
-
-    /* --- RESPONSIVE --- */
-    @media (max-width: 900px) {
-      .masonry-grid { grid-template-columns: 1fr 1fr; }
-      .masonry-item.wide { grid-column: span 1; }
-      .services-grid { grid-template-columns: 1fr 1fr; }
-      .nav-links { display: none; }
-    }
-    @media (max-width: 600px) {
-      .masonry-grid { grid-template-columns: 1fr; }
-      .masonry-item.tall { grid-row: span 1; }
-      .services-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
-<!-- NAVIGATION -->
 <nav class="nav-bar" id="navbar">
   <a href="index.html" class="nav-logo"><span>MH</span></a>
   <div class="nav-links">
@@ -182,7 +20,6 @@
   </div>
 </nav>
 
-<!-- ROYAL HERO SECTION -->
 <section class="hero">
   <div class="hero-overlay"></div>
   <div class="hero-content">
@@ -194,45 +31,25 @@
   </div>
 </section>
 
-<!-- MASONRY GALLERY PREVIEW -->
 <section class="gallery-section">
   <div class="section-header">
     <p>Selected Works</p>
     <div class="royal-divider" style="width: 50px; margin-bottom: 20px;"></div>
     <h2>Frames of Forever</h2>
   </div>
-  
   <div class="masonry-grid" id="homeGalleryGrid">
-    <!-- Fallback Images (Royal Indian Wedding) -->
-    <div class="masonry-item tall">
-      <img src="https://images.unsplash.com/photo-1583939003579-73013917114e?auto=format&fit=crop&w=800&q=80" alt="The Royal Affair">
-      <div class="item-overlay"><small>WEDDING</small><h3>The Royal Affair</h3></div>
-    </div>
-    <div class="masonry-item wide">
-      <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="A Moment in Time">
-      <div class="item-overlay"><small>COUPLE</small><h3>A Moment in Time</h3></div>
-    </div>
-    <div class="masonry-item">
-      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Elegance">
-      <div class="item-overlay"><small>PORTRAIT</small><h3>Elegance</h3></div>
-    </div>
-    <div class="masonry-item">
-      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Golden Hour">
-      <div class="item-overlay"><small>DETAILS</small><h3>Golden Hour</h3></div>
-    </div>
-    <div class="masonry-item wide">
-      <img src="https://images.unsplash.com/photo-1605371924599-2d0365da1ae0?auto=format&fit=crop&w=800&q=80" alt="Celebration">
-      <div class="item-overlay"><small>WEDDING</small><h3>Celebration</h3></div>
-    </div>
+    <div class="masonry-item tall"><img src="https://images.unsplash.com/photo-1583939003579-73013917114e?auto=format&fit=crop&w=800&q=80"><div class="item-overlay"><small>WEDDING</small><h3>The Royal Affair</h3></div></div>
+    <div class="masonry-item wide"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80"><div class="item-overlay"><small>COUPLE</small><h3>A Moment in Time</h3></div></div>
+    <div class="masonry-item"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"><div class="item-overlay"><small>PORTRAIT</small><h3>Elegance</h3></div></div>
+    <div class="masonry-item"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"><div class="item-overlay"><small>DETAILS</small><h3>Golden Hour</h3></div></div>
+    <div class="masonry-item wide"><img src="https://images.unsplash.com/photo-1605371924599-2d0365da1ae0?auto=format&fit=crop&w=800&q=80"><div class="item-overlay"><small>WEDDING</small><h3>Celebration</h3></div></div>
   </div>
 </section>
 
-<!-- ROYAL SERVICES -->
 <section class="services">
-  <p class="eyebrow" style="font-family:var(--font-heading); color:var(--gold); font-size:12px; letter-spacing:4px; text-transform:uppercase;">What we do</p>
+  <p class="eyebrow" style="font-family:var(--font-head); color:var(--gold); font-size:12px; letter-spacing:4px; text-transform:uppercase;">What we do</p>
   <div class="royal-divider"></div>
   <h2 style="font-family:var(--font-display); font-size:38px; font-weight:400; color:var(--gold-light); margin-top:15px;">Our Expertise</h2>
-  
   <div class="services-grid">
     <div class="service-card"><h3>WEDDING</h3><p>Capturing the grandeur and emotions of your special day.</p></div>
     <div class="service-card"><h3>PRE-WEDDING</h3><p>Cinematic storytelling of your journey together.</p></div>
@@ -241,7 +58,6 @@
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
   <h2>Let's Create Magic</h2>
   <div class="royal-divider" style="width: 50px; margin-bottom: 20px;"></div>
@@ -251,43 +67,27 @@
     <a href="https://www.instagram.com/memoryhouse_studio/" target="_blank">Instagram</a>
     <a href="contact.html">Book Now</a>
   </div>
-  <p style="margin-top:40px; font-size:11px; color:var(--muted);">© <span id="year"></span> The Memory House Studio. Crafted with passion.</p>
+  <p style="margin-top:40px; font-size:11px;">© <span id="year"></span> The Memory House Studio.</p>
 </footer>
 
-<!-- FLOATING CUSTOM WHATSAPP -->
-<a href="https://wa.me/918290281989?text=Hello%20The%20Memory%20House%20Studio%2C%20I%20would%20like%20to%20enquire%20about%20photography." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-  <svg class="whatsapp-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-    <path d="M16.03 3.2A12.5 12.5 0 0 0 5.3 22.28L3.7 28.4l6.28-1.64a12.48 12.48 0 0 0 6.03 1.54h.01c6.9 0 12.54-5.63 12.54-12.55A12.46 12.46 0 0 0 16.03 3.2Zm0 22.84h-.01a10.4 10.4 0 0 1-5.3-1.45l-.38-.23-3.95 1.04 1.05-3.84-.25-.4a10.38 10.38 0 0 1-1.6-5.55c0-5.75 4.68-10.43 10.44-10.43a10.36 10.36 0 0 1 7.39 3.06 10.35 10.35 0 0 1 3.05 7.37c0 5.76-4.68 10.43-10.44 10.43Zm5.73-7.8c-.31-.16-1.83-.9-2.11-1-.28-.1-.49-.16-.7.16-.21.31-.81 1-.99 1.2-.18.2-.36.23-.67.08-.31-.16-1.29-.48-2.46-1.53-.91-.8-1.52-1.79-1.7-2.1-.18-.31-.02-.47.13-.62.14-.15.31-.39.46-.59.15-.2.21-.36.31-.54.1-.18.05-.34-.03-.49-.07-.15-.71-1.71-.97-2.34-.26-.62-.52-.52-.71-.53-.9-.53-.19 0-.55.07-.84.38-.29.31-1.1 1.07-1.1 2.6s1.12 3.01 1.27 3.21c.15.2 2.21 3.39 5.36 4.75.75.32 1.33.52 1.78.66.75.24 1.43.21 1.97.12.6-.09 1.83-.75 2.09-1.48.26-.73.26-1.35.18-1.48-.07-.13-.27-.2-.56-.35Z"/>
-  </svg>
+<a href="https://wa.me/918290281989?text=Hello%20The%20Memory%20House%20Studio%2C%20I%20would%20like%20to%20enquire%20about%20photography." class="whatsapp-float" target="_blank">
+  <svg class="whatsapp-icon" viewBox="0 0 32 32"><path d="M16.03 3.2A12.5 12.5 0 0 0 5.3 22.28L3.7 28.4l6.28-1.64a12.48 12.48 0 0 0 6.03 1.54h.01c6.9 0 12.54-5.63 12.54-12.55A12.46 12.46 0 0 0 16.03 3.2Zm0 22.84h-.01a10.4 10.4 0 0 1-5.3-1.45l-.38-.23-3.95 1.04 1.05-3.84-.25-.4a10.38 10.38 0 0 1-1.6-5.55c0-5.75 4.68-10.43 10.44-10.43a10.36 10.36 0 0 1 7.39 3.06 10.35 10.35 0 0 1 3.05 7.37c0 5.76-4.68 10.43-10.44 10.43Zm5.73-7.8c-.31-.16-1.83-.9-2.11-1-.28-.1-.49-.16-.7.16-.21.31-.81 1-.99 1.2-.18.2-.36.23-.67.08-.31-.16-1.29-.48-2.46-1.53-.91-.8-1.52-1.79-1.7-2.1-.18-.31-.02-.47.13-.62.14-.15.31-.39.46-.59.15-.2.21-.36.31-.54.1-.18.05-.34-.03-.49-.07-.15-.71-1.71-.97-2.34-.26-.62-.52-.52-.71-.53-.9-.53-.19 0-.55.07-.84.38-.29.31-1.1 1.07-1.1 2.6s1.12 3.01 1.27 3.21c.15.2 2.21 3.39 5.36 4.75.75.32 1.33.52 1.78.66.75.24 1.43.21 1.97.12.6-.09 1.83-.75 2.09-1.48.26-.73.26-1.35.18-1.48-.07-.13-.27-.2-.56-.35Z"/></svg>
 </a>
 
-<!-- SUPABASE & SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-client.js"></script>
 <script>
-  // Navbar Scroll
-  window.addEventListener('scroll', () => {
-    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
-  });
-
-  // Set Year
+  window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50));
   document.getElementById('year').textContent = new Date().getFullYear();
-
-  // Load Dynamic Gallery from Supabase
   async function loadHomeGallery() {
     const { data } = await db.from('photos').select('*').is('client_id', null).order('created_at', { ascending: false }).limit(5);
     if (!data || data.length === 0) return; 
-
     const grid = document.getElementById('homeGalleryGrid');
     const classes = ['tall', 'wide', '', '', 'wide'];
-    
     grid.innerHTML = data.map((p, i) => `
       <div class="masonry-item ${classes[i] || ''}">
         <img src="${p.image_url}" alt="${p.title}" loading="lazy">
-        <div class="item-overlay">
-          <small>${p.category.toUpperCase()}</small>
-          <h3>${p.title}</h3>
-        </div>
+        <div class="item-overlay"><small>${p.category.toUpperCase()}</small><h3>${p.title}</h3></div>
       </div>
     `).join('');
   }
