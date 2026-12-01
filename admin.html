@@ -5,78 +5,94 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Admin | The Memory House Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
-    :root{--bg:#0c0d10;--panel:#15171c;--panel2:#1d2026;--text:#f4f3ef;--muted:#9b9da5;--accent:#c7a77a;--line:#292c33;--danger:#ef7070}
-    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
-    button,input,select{font:inherit} button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:650}
-    .hidden{display:none!important}
+    :root { --bg: #08101a; --surface: #0e1826; --text: #f9f9f9; --gold: #d4af37; --muted: #8a99a8; --font-head: 'Cinzel', serif; --font-body: 'DM Sans', sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; border: 0; border-radius: 4px; padding: 11px 15px; font-weight: 600; transition: 0.3s; }
+    .hidden { display: none !important; }
     
-    /* Login */
-    #loginScreen{min-height:100vh;display:grid;place-items:center;padding:20px}
-    .login-card{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);padding:32px;border-radius:20px;text-align:center}
-    .login-card .brand-mark{display:inline-grid;place-items:center;width:52px;height:52px;border:1px solid var(--accent);color:var(--accent);font-family:Georgia,serif;font-size:22px;margin-bottom:14px}
-    .brand{letter-spacing:3px;color:var(--accent);font-size:12px;font-weight:800}
-    .field{display:block;text-align:left;margin:18px 0} .field span{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
-    .field input,.field select{width:100%;padding:13px;background:#101216;border:1px solid var(--line);border-radius:10px;color:var(--text);outline:none}
+    #loginScreen { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+    .login-card { width: min(420px, 100%); background: var(--surface); border: 1px solid rgba(212,175,55,0.3); padding: 40px; text-align: center; }
+    .login-card .brand-mark { display: inline-grid; place-items: center; width: 60px; height: 60px; border: 1px solid var(--gold); color: var(--gold); font-family: var(--font-head); font-size: 24px; margin-bottom: 20px; }
+    .brand { letter-spacing: 3px; color: var(--gold); font-size: 12px; font-weight: 800; font-family: var(--font-head); }
+    .login-card h1 { font-family: var(--font-head); font-size: 24px; margin: 10px 0; color: var(--gold-light); }
+    .field { display: block; text-align: left; margin: 18px 0; }
+    .field span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 7px; text-transform: uppercase; letter-spacing: 1px; }
+    .field input { width: 100%; padding: 13px; background: var(--bg); border: 1px solid rgba(212,175,55,0.3); border-radius: 4px; color: var(--text); outline: none; }
+    .primary { background: var(--gold); color: var(--bg); width: 100%; }
+    .primary:hover { background: #b8962f; }
+    .secondary { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
     
-    /* Layout */
-    .topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,52px);position:sticky;top:0;background:#0c0d10ee;backdrop-filter:blur(10px);z-index:4}
-    .wrap{max-width:1300px;margin:auto;padding:32px clamp(16px,4vw,48px)}
+    #app { min-height: 100vh; }
+    .topbar { height: 70px; border-bottom: 1px solid rgba(212,175,55,0.2); display: flex; align-items: center; justify-content: space-between; padding: 0 5vw; position: sticky; top: 0; background: rgba(8,16,26,0.95); backdrop-filter: blur(10px); z-index: 4; }
+    .topbrand { font-family: var(--font-head); font-size: 14px; letter-spacing: 2px; font-weight: 800; color: var(--gold); }
+    .wrap { max-width: 1300px; margin: auto; padding: 40px 5vw; }
+    .heading h1 { font-family: var(--font-head); font-size: 32px; margin-bottom: 10px; color: var(--gold-light); }
+    .heading p { color: var(--muted); margin-bottom: 30px; }
     
-    /* Components */
-    .primary{background:var(--accent);color:#17130e} .secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-    .card{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px}
-    .thumb{height:210px;background:#222} .thumb img{width:100%;height:100%;object-fit:cover}
-    .card-body{padding:13px} .card-title{font-weight:700;overflow-wrap:anywhere} .meta{font-size:12px;color:var(--muted);margin:6px 0 12px}
+    .upload-box { border: 1px dashed rgba(212,175,55,0.4); background: var(--surface); padding: 30px; margin-bottom: 30px; text-align: center; }
+    .upload-box h3 { font-family: var(--font-head); color: var(--gold); margin-bottom: 10px; }
+    .file-upload-wrapper { position: relative; overflow: hidden; display: block; width: 100%; margin: 15px 0; }
+    .file-upload-wrapper input[type=file] { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 2; }
+    .file-upload-btn { display: block; text-align: center; padding: 15px; background: var(--bg); border: 1px solid rgba(212,175,55,0.3); color: var(--gold); cursor: pointer; transition: 0.2s; }
+    .file-upload-btn:hover { border-color: var(--gold); background: rgba(212,175,55,0.05); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid rgba(212,175,55,0.2); padding: 10px; }
+    .thumb { height: 200px; background: #000; margin-bottom: 10px; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .card-title { font-weight: 600; color: var(--gold-light); margin-bottom: 5px; overflow-wrap: anywhere; }
+    .meta { font-size: 12px; color: var(--muted); margin-bottom: 15px; }
+    .btn-delete { background: #3a2023; color: #ffb5b5; width: 100%; padding: 8px; font-size: 12px; }
+    .btn-delete:hover { background: #5a2c30; color: #fff; }
     
-    .upload-box{border:1px dashed #555962;border-radius:14px;background:var(--panel);padding:24px;margin-bottom:22px}
-    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#25282e;border:1px solid var(--line);padding:12px 18px;border-radius:12px;z-index:10;box-shadow:0 8px 30px #0006;font-size:14px}
+    .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: var(--surface); border: 1px solid var(--gold); padding: 12px 24px; color: var(--gold); z-index: 10; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
     
-    /* FIXED Custom File Input */
-    .file-upload-wrapper{position:relative;display:block;width:100%;margin-bottom:10px;overflow:hidden}
-    .file-upload-wrapper input[type=file]{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2}
-    .file-upload-btn{display:block;text-align:center;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--muted);cursor:pointer;transition:0.2s;font-size:13px;font-weight:normal}
-    .file-upload-btn:hover{border-color:var(--accent);color:var(--accent)}
-    
-    .btn-delete{background:#3a2023;color:#ffb5b5;padding:8px 12px;font-size:12px;border-radius:8px;transition:0.2s}
-    .btn-delete:hover{background:#4a282c}
+    @media(max-width:650px){ .grid{grid-template-columns:repeat(2,1fr);} .thumb{height:150px;} }
   </style>
 </head>
 <body>
 
 <section id="loginScreen">
   <div class="login-card">
-    <div class="brand-mark">MH</div><div class="brand">THE MEMORY HOUSE STUDIO</div>
+    <div class="brand-mark">MH</div>
+    <div class="brand">THE MEMORY HOUSE STUDIO</div>
     <h1>Admin Login</h1>
     <label class="field"><span>Admin email</span><input id="emailInput" type="email" placeholder="you@example.com"></label>
     <label class="field"><span>Password</span><input id="passwordInput" type="password" placeholder="Password"></label>
-    <button class="primary" style="width:100%" id="loginBtn">Login</button>
-    <p id="loginError" style="color:#ff8585;min-height:1.2em;margin:10px 0 0"></p>
+    <button class="primary" id="loginBtn">Login to Dashboard</button>
+    <p id="loginError" style="color:#ff8585;margin-top:15px;font-size:13px;"></p>
   </div>
 </section>
 
 <section id="app" class="hidden">
   <header class="topbar">
-    <div class="brand" style="color:var(--accent)">THE MEMORY HOUSE <em>STUDIO</em></div>
+    <div class="topbrand">THE MEMORY HOUSE <em>STUDIO</em></div>
     <button class="secondary" id="logoutBtn">Logout</button>
   </header>
   
   <main class="wrap">
-    <h1>Studio Dashboard</h1>
-    
+    <div class="heading">
+      <h1>Gallery Dashboard</h1>
+      <p>Upload and manage your public portfolio images.</p>
+    </div>
+
     <section class="upload-box">
-      <h3>Upload Public Photos</h3>
-      <p style="color:var(--muted);font-size:13px;margin-bottom:15px">These photos will appear on your main website gallery.</p>
-      <label class="field" style="max-width:320px;margin:12px 0"><span>Category</span>
-        <select id="uploadCategory">
+      <h3>Upload New Photos</h3>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:10px;">Select one or multiple images. They will appear on the website instantly.</p>
+      <label class="field" style="max-width:300px;margin:0 auto 10px;text-align:left;">
+        <span>Category</span>
+        <select id="uploadCategory" style="width:100%;padding:12px;background:var(--bg);border:1px solid rgba(212,175,55,0.3);color:var(--text);border-radius:4px;">
           <option>Wedding</option><option>Pre-Wedding</option><option>Couple</option>
           <option>Portrait</option><option>Family</option><option>Other</option>
         </select>
       </label>
       <div class="file-upload-wrapper">
-        <div class="file-upload-btn" id="publicPhotosFileName">Click to Browse Public Photos</div>
-        <input type="file" id="photoInput" accept="image/*" multiple onchange="document.getElementById('publicPhotosFileName').innerText = this.files.length > 0 ? this.files.length + ' Photos Selected' : 'Click to Browse Public Photos'">
+        <div class="file-upload-btn" id="publicPhotosFileName">Click to Browse Photos</div>
+        <input type="file" id="photoInput" accept="image/*" multiple onchange="document.getElementById('publicPhotosFileName').innerText = this.files.length > 0 ? this.files.length + ' Photos Selected' : 'Click to Browse Photos'">
       </div>
     </section>
 
@@ -99,23 +115,22 @@ async function compressImage(file, maxWidth = 1600, quality = 0.82) {
   } catch (err) { return file; }
 }
 
-function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); }
+function toast(msg) { 
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); 
+}
 
-async function loadPublicPhotos() {
+async function loadPhotos() {
   const { data, error } = await db.from('photos').select('*').is('client_id', null).order('created_at', { ascending: false });
   const grid = $('photoGrid');
   if (error) { grid.innerHTML = `<p style="color:red">Error: ${error.message}</p>`; return; }
-  if (!data || !data.length) { grid.innerHTML = '<p style="color:var(--muted)">No public photos yet.</p>'; return; }
+  if (!data || !data.length) { grid.innerHTML = '<p style="color:var(--muted)">No photos uploaded yet.</p>'; return; }
   
   grid.innerHTML = data.map(p => `
     <article class="card">
       <div class="thumb"><img src="${p.image_url}" loading="lazy"></div>
-      <div class="card-body">
-        <div class="card-title">${p.title}</div><div class="meta">${p.category}</div>
-        <div style="display:flex;gap:8px">
-          <button class="btn-delete deleteBtn" data-id="${p.id}" data-path="${p.image_url}" style="flex:1">Delete Photo</button>
-        </div>
-      </div>
+      <div class="card-title">${p.title}</div>
+      <div class="meta">${p.category} · ${new Date(p.created_at).toLocaleDateString()}</div>
+      <button class="btn-delete deleteBtn" data-id="${p.id}" data-path="${p.image_url}">Delete Photo</button>
     </article>
   `).join('');
 
@@ -123,12 +138,9 @@ async function loadPublicPhotos() {
     if (!confirm('Delete this photo permanently?')) return;
     const marker = '/storage/v1/object/public/photos/'; 
     const path = b.dataset.path.includes(marker) ? b.dataset.path.split(marker)[1] : null;
-    
     if (path) await db.storage.from('photos').remove([path]);
     await db.from('photos').delete().eq('id', b.dataset.id);
-    
-    loadPublicPhotos(); 
-    toast('Photo Deleted');
+    loadPhotos(); toast('Photo Deleted');
   });
 }
 
@@ -139,7 +151,6 @@ $('photoInput').addEventListener('change', async e => {
     if (!file.type.startsWith('image/')) continue;
     const compressed = await compressImage(file); 
     const safeName = Date.now() + '-' + Math.random().toString(36).slice(2) + '.jpg';
-    
     await db.storage.from('photos').upload(safeName, compressed, { contentType: 'image/jpeg' });
     const { data: urlData } = db.storage.from('photos').getPublicUrl(safeName);
     await db.from('photos').insert({ 
@@ -149,30 +160,16 @@ $('photoInput').addEventListener('change', async e => {
       client_id: null 
     });
   }
-  e.target.value = ''; 
-  $('publicPhotosFileName').innerText = 'Click to Browse Public Photos'; 
-  toast('Photos Uploaded!'); 
-  loadPublicPhotos();
+  e.target.value = ''; $('publicPhotosFileName').innerText = 'Click to Browse Photos'; toast('Upload Complete!'); loadPhotos();
 });
 
-/* --- AUTH --- */
 $('loginBtn').onclick = async () => {
   const { error } = await db.auth.signInWithPassword({ email: $('emailInput').value.trim(), password: $('passwordInput').value });
   if (error) { $('loginError').textContent = error.message; return; }
-  $('loginScreen').classList.add('hidden'); 
-  $('app').classList.remove('hidden'); 
-  loadPublicPhotos();
+  $('loginScreen').classList.add('hidden'); $('app').classList.remove('hidden'); loadPhotos();
 };
-
 $('logoutBtn').onclick = async () => { await db.auth.signOut(); location.reload(); };
-
-db.auth.getSession().then(({data:{session}}) => { 
-  if(session){ 
-    $('loginScreen').classList.add('hidden'); 
-    $('app').classList.remove('hidden'); 
-    loadPublicPhotos(); 
-  } 
-});
+db.auth.getSession().then(({data:{session}}) => { if(session){ $('loginScreen').classList.add('hidden'); $('app').classList.remove('hidden'); loadPhotos(); } });
 </script>
 </body>
 </html>
