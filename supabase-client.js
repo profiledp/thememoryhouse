@@ -1,4 +1,0 @@
-const SUPABASE_URL = 'https://ewalocoaudcydhicewuj.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV3YWxvY29hdWRjeWRoaWNld3VqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMDI2MzEsImV4cCI6MjExMTU3ODYzMX0.xwhK3S_y7Tr8DzLK8r1duKk_a2T8Wa7-cPo3gj1NGcI';
-
-window.db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
